@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피규어 중고가 분석 · 최종 발표</title>
+<meta name="description" content="귀멸·주술·체인소맨 피규어 중고 거래 3,625건으로 본 '비싸지는 피규어'의 조건과 살까 말까 계산기">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='23' font-size='18' font-weight='700' text-anchor='middle' fill='%2300f0a0' font-family='Arial'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Inter:wght@300..700&family=Noto+Sans+KR:wght@300..800&display=swap">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/final.css">
+</head>
+<body>
+<div class="stage">
+<main class="deck" id="deck">
+
+<!-- 1. 훅: 내 경험 -->
+<section class="slide bg-ink hook" data-anim="hook">
+  <div class="hook-video a-in">
+    <video id="opening" src="assets/media/opening.mp4" muted playsinline preload="auto"></video>
+    <div class="video-ph" id="opening-ph"><b>오프닝 영상 (약 10초)</b><span>네소베리 뽑다가 파산하는 이야기 · 사진 받으면 Google Flow로 제작</span></div>
+  </div>
+  <div class="hook-side">
+    <div class="spent a-in">
+      <span class="k">크레인에 쓴 돈</span>
+      <span class="v num"><span id="spent">0</span>엔</span>
+    </div>
+    <div class="vs a-in">
+      <span class="k">중고 시세</span>
+      <span class="v num">1,200엔</span>
+      <span class="loss num" id="loss">−800엔</span>
+    </div>
+    <div class="story a-in">단종된 아크릴은 <b>정가의 3배</b>를 주고 샀다</div>
+  </div>
+  <h1 class="display hook-title a-late">피규어, 중고로 <em>비싸지는 건</em> 뭘까?</h1>
+  <div class="footer"><span>문헌정보학과 이도원 · 202306278 · 2026.12</span><span class="pageno"></span></div>
+</section>
+
+<!-- 2. 질문과 데이터 -->
+<section class="slide bg-mint" data-anim="data">
+  <div class="head">
+    <span class="pill pill-ink">질문</span>
+    <h2 class="display">나만 손해 본 걸까? 실제 중고 거래로 확인했다</h2>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi a-in"><b class="num" data-count="3625">0</b><span>건의 실제 낙찰 기록<br><small>야후 옥션 2026.06–12</small></span></div>
+    <div class="kpi a-in"><b class="num" data-count="159">0</b><span>개 피규어</span></div>
+    <div class="kpi a-in"><b class="num" data-count="3">0</b><span>개 작품<br><small>귀멸의 칼날 · 주술회전 · 체인소 맨</small></span></div>
+    <div class="kpi a-in"><b class="num" data-count="4">0</b><span>가지 유형</span></div>
+  </div>
+  <div class="types">
+    <div class="type a-late"><img src="../assets/img/flow/scale.jpg" alt="스케일 피규어 예시(오리지널 이미지)"><b>스케일</b><span>실제 비율 고급 피규어 · 정가 대비</span></div>
+    <div class="type a-late"><img src="../assets/img/flow/chibi.jpg" alt="넨도로이드 예시(오리지널 이미지)"><b>넨도로이드</b><span>2~3등신 · 정가 대비</span></div>
+    <div class="type a-late"><img src="../assets/img/flow/prize.jpg" alt="경품 피규어 예시(오리지널 이미지)"><b>크레인 · 쿠지 경품</b><span>뽑기로 얻는 경품 · 뽑는 비용 대비</span></div>
+  </div>
+  <div class="footer"><span>프리미엄율 = 중고 낙찰가(가운데값) ÷ 기준가 − 1</span><span class="pageno"></span></div>
+</section>
+
+<!-- 3. 답①: 대부분 싸진다 -->
+<section class="slide bg-white" data-anim="ladder">
+  <div class="head">
+    <span class="pill pill-ink">답 ①</span>
+    <h2 class="display">대부분 싸진다. 크레인 경품만 비싸진다</h2>
+  </div>
+  <div class="ladder" id="ladder"></div>
+  <div class="ladder-axis" id="ladder-axis"></div>
+  <p class="body ladder-note a-late">스케일·넨도로이드 81개 중 정가를 넘긴 건 <b>14개</b>뿐</p>
+  <div class="footer"><span>실제 데이터 · 야후 옥션 낙찰 2026.06–12 (넨도로이드: ValueAlmanac)</span><span class="pageno"></span></div>
+</section>
+
+<!-- 4. 답②: 인기가 아니라 시간·물량 -->
+<section class="slide bg-white" data-anim="age">
+  <div class="head">
+    <span class="pill pill-ink">답 ②</span>
+    <h2 class="display">값을 정하는 건 인기가 아니라 시간과 물량</h2>
+  </div>
+  <div class="age-row">
+    <div class="chart-card a-in">
+      <svg id="age-svg" viewBox="0 0 1000 560" aria-label="발매 후 경과 개월과 정가 대비 중고가"></svg>
+      <div class="legend"><span><i class="d sc"></i>스케일</span><span><i class="d nd"></i>넨도로이드</span><span><i class="ln"></i>1년 구간 가운데값</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact a-late"><b class="num">1년 −20%</b><span>발매 2년 반이 지나면 매년 약 20%씩 떨어진다</span></div>
+      <div class="fact a-late"><b class="num">−23% 더</b><span>애니 방영 직후 쏟아진 상품은 붐이 끝나면 남는다</span></div>
+      <div class="fact myth a-late"><b>인기 캐릭터 = 오른다</b><span>같은 작품 안에서 인기와 중고가는 관계가 없었다</span><i class="stamp" id="stamp">✕</i></div>
+      <p class="body small a-late">반대로 <b>크레인 경품은 오래될수록 비싸진다</b> (다시 안 만들고, 뽑히는 대로 뜯기니까)</p>
+    </div>
+  </div>
+  <div class="footer"><span>실제 데이터 · 스케일+넨도로이드 80개 · 다중회귀(다른 조건을 같게 놓고 비교)</span><span class="pageno"></span></div>
+</section>
+
+<!-- 5. 답③: 쿠지 -->
+<section class="slide bg-white" data-anim="kuji">
+  <div class="head">
+    <span class="pill pill-ink">답 ③</span>
+    <h2 class="display">쿠지 A상은 뽑지 말고 사라</h2>
+  </div>
+  <div class="kuji-row">
+    <div class="video-card a-in"><video src="assets/media/kuji_draw.mp4" muted playsinline preload="auto"></video></div>
+    <div class="kuji-facts">
+      <div class="fact a-late"><b class="num">27%</b><span>중고값(16,499엔)만큼 뽑았을 때 레제 A상이 나올 확률</span></div>
+      <div class="fact a-late"><b class="num">37 / 37</b><span>조사한 쿠지 상위상 전부, 중고로 사는 게 상자째 뽑는 것보다 쌌다</span></div>
+      <div class="fact a-late"><b class="num">18%</b><span>중고가는 상자째 비용의 가운데값 18% 수준</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>실제 데이터 · 1로트 구성은 팬 블로그 비공식 집계 · 확률은 새 상자 기준</span><span class="pageno"></span></div>
+</section>
+
+<!-- 6. 제안 -->
+<section class="slide bg-mint" data-anim="propose">
+  <div class="head">
+    <span class="pill pill-ink">제안</span>
+    <h2 class="display">덕질 지갑을 지키는 3가지</h2>
+  </div>
+  <div class="prop-row">
+    <div class="calc-frame a-in">
+      <iframe src="calculator/index.html#crane" title="살까 말까 계산기" loading="lazy"></iframe>
+    </div>
+    <div class="props">
+      <div class="prop a-late"><span class="who">대학생</span><b>살까 말까 계산기</b><p>언제·뭘·어떻게 살지 30초 만에. 쿠지·크레인·스케일·내 피규어 찾기</p></div>
+      <div class="prop a-late"><span class="who">중고 플랫폼</span><b>실거래가 · 총액 · 상태 표시</b><p>호가는 실거래보다 <em>+30%</em> · 무료배송 매물은 낙찰가 <em>+46%</em>인데 총액은 거의 같음 · 미개봉이면 <em>+21%</em></p></div>
+      <div class="prop a-late"><span class="who">정책</span><b>실물 뽑기에도 확률 공개</b><p>게임 확률형 아이템은 2024.3.22부터 공개 의무 — 쿠지 같은 실물 뽑기는 빠져 있음</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>무료배송·미개봉: 같은 피규어 매물끼리 비교한 결과(3,265건)</span><span class="pageno"></span></div>
+</section>
+
+<!-- 7. 한 줄 정리 -->
+<section class="slide bg-ink outro" data-anim="outro">
+  <div class="olines">
+    <p class="oline display">인기 말고 <em>물량</em>을 봐라</p>
+    <p class="oline display">쿠지는 뽑지 말고 <em>사라</em></p>
+    <p class="oline display">호가 말고 <em>실거래가</em></p>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+  <div class="footer"><span>감사합니다 · 질문 받겠습니다</span><span class="pageno"></span></div>
+</section>
+
+<!-- 부록 1. 방법·가설 -->
+<section class="slide bg-white appendix" data-anim="static">
+  <div class="head">
+    <span class="pill pill-ink">부록</span>
+    <h2 class="display">어떻게 분석했나</h2>
+  </div>
+  <div class="app-row">
+    <ol class="pipe">
+      <li><b>수집</b><span>야후 옥션 낙찰·판매 중 매물 (Firecrawl), 넨도로이드 ValueAlmanac, 정가 Figgy·figurememo, 쿠지 구성 팬 블로그</span></li>
+      <li><b>정제</b><span>낙찰 4,844건 → 묶음·정크·다른 버전 제외 → 3,625건, 피규어 1개 = 1줄 (5건 이상)</span></li>
+      <li><b>프리미엄율</b><span>낙찰가 가운데값 ÷ 기준가 − 1 (정가 / 크레인 1,000엔 / 쿠지 상자째 1개당)</span></li>
+      <li><b>검정·회귀</b><span>순위 기반 검정 + 다중회귀(경과·방영 직후·인기·한정·작품)</span></li>
+      <li><b>자연 실험</b><span>같은 피규어 매물끼리: 미개봉 · 무료배송 · 1엔 시작</span></li>
+    </ol>
+    <table class="hy">
+      <thead><tr><th></th><th>가설</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td class="m">○</td><td>시간이 지나면 값이 변한다</td><td>가장 강한 요인 (스케일·넨도 ↓, 크레인 ↑)</td></tr>
+        <tr><td class="m">○</td><td>애니 방영 직후 출시 (추가)</td><td>더 떨어진다</td></tr>
+        <tr><td class="m">△</td><td>한정판이 비싸다</td><td>덜 떨어지지만 대부분 최근 출시 덕</td></tr>
+        <tr><td class="m">△</td><td>인기 작품이 비싸다</td><td>체인소맨이 높지만 역시 최근 출시 덕</td></tr>
+        <tr><td class="m">✕</td><td>인기 캐릭터가 비싸다</td><td>관계 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>코드·데이터: github.com/yaho-yahu/figure-premium-analysis</span><span class="pageno"></span></div>
+</section>
+
+<!-- 부록 2. 한계·계산기 QR -->
+<section class="slide bg-white appendix" data-anim="qr">
+  <div class="head">
+    <span class="pill pill-ink">부록</span>
+    <h2 class="display">한계와 계산기</h2>
+  </div>
+  <div class="app-row">
+    <ul class="limits">
+      <li>낙찰 기록은 최근 약 6개월 → 방영 전후 변화를 직접 보지 못함</li>
+      <li>관계를 보여줄 뿐, 인과는 아님 · 회귀 대상 80개로 작음</li>
+      <li>크레인 기준가 1,000엔(경품 소매가 상한)·쿠지 구성(비공식)은 정한 기준에 따른 값</li>
+      <li>야후 옥션 한 곳 · 메루카리 등 다른 시장 확인 못 함</li>
+      <li>2026.4부터 야후가 일부 상품의 정가 초과 출품을 제한 (피규어 해당 여부 미확인)</li>
+    </ul>
+    <div class="qr-box">
+      <div id="qr"></div>
+      <b>살까 말까 계산기</b>
+      <span class="url">yaho-yahu.github.io/figure-premium-analysis/final/calculator/</span>
+    </div>
+  </div>
+  <div class="footer"><span>출처: references/links.md</span><span class="pageno"></span></div>
+</section>
+
+</main>
+<div class="progress" id="progress"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/final.js"></script>
+</body>
+</html>

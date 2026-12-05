@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피규어 분석 총정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 프로젝트 중간 보고서, 쉬운 말로 결론부터
+   IDEA 피규어 가격표 — 기준가(0%) 선 위아래로 유형별 가격이 놓인 "가격 사다리"
+   PICTURE 첫 화면의 큰 가로 막대: 4유형의 기준가 대비 중고가, 0% 선 기준
+   COLOUR 프로젝트 DESIGN.md: 흰 바탕, 검정 글자, 민트 #00f0a0 강조, 민트 캔버스 #ecffe0 띠
+   TYPE Titillium Web(숫자·제목 영문) + Noto Sans KR
+   LAYOUT 위: 제목+한 줄 결론+핵심 숫자, 아래 전폭 가격 사다리 / 휴대폰은 제목→그림→숫자 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0c);--ink:light-dark(#000000,#f2f5f3);--mute:light-dark(#5b6470,#9aa4ae);--line:light-dark(#e5e7eb,#262b29);--mint:#00f0a0;--mintink:light-dark(#007a52,#00f0a0);--band:light-dark(#ecffe0,#0f1f17);--soft:light-dark(#f2f4f5,#151918);--neg:light-dark(#1f2937,#c9d1d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.num{font-family:"Titillium Web","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.lede{font-size:clamp(18px,2vw,21px);margin-top:14px;max-width:46ch}
+.lede b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--mint) 55%,transparent) 60%)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.kpi b{display:block;font-size:clamp(30px,4vw,42px);line-height:1;font-weight:700}
+.kpi span{font-size:14px;color:var(--mute)}
+.ladder{margin-top:clamp(28px,4vw,44px);background:var(--band);border-radius:20px;padding:clamp(18px,3vw,34px)}
+.ladder h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:4px}
+.ladder .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:center;padding:9px 0}
+.row .lab b{display:block;font-size:17px}
+.row .lab span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:46px}
+.zero{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.bar{position:absolute;top:6px;height:34px;border-radius:6px;display:flex;align-items:center}
+.bar.up{background:var(--mint)}
+.bar.dn{background:var(--neg)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:20px;white-space:nowrap}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;font-size:13px;color:var(--mute)}
+.axis div:last-child{position:relative;height:18px}
+.axis i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:14px 12px 4px 0}
+.step .dot{width:14px;height:14px;border-radius:50%;margin:-22px 0 12px;background:var(--bg);border:2px solid var(--ink)}
+.step.done .dot{background:var(--mint);border-color:var(--mint)}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--mute);display:block;line-height:1.5}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+.find{border-top:1px solid var(--line);padding-top:16px}
+.find .big{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1;color:var(--mintink);margin-bottom:8px}
+.find p{font-size:15.5px;color:var(--ink)}
+.find small{display:block;font-size:13px;color:var(--mute)}
+.alt{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.mark{font-size:20px;font-weight:700;width:3em;text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:#3b4350;padding:8px 4px 2px}
+ul{margin:0;padding-left:1.2em}li{margin-bottom:6px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px);font-size:14px;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;flex:none}
+.nav a:hover,.nav a:focus-visible{color:var(--mintink);outline:none;text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.ex{background:var(--band);border-radius:16px;padding:18px 20px}
+.ex .big{font-size:clamp(34px,4.5vw,48px);font-weight:700;line-height:1}
+@media(max-width:900px){.nav{position:static}.steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.step{border-top:2px solid var(--ink);margin-top:14px}}
+@media(max-width:720px){.top,.finds,.two,.figs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:left;width:auto}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none}}
+@media(max-width:520px){.row,.axis{grid-template-columns:6.5em minmax(0,1fr);gap:8px}.row .lab b{font-size:15px}.val{font-size:16px}table{font-size:13px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>귀주톱 피규어, 중고로 비싸지는 건 무엇일까</h1>
+      <p class="lede">피규어는 대부분 <b>산 값보다 싸진다.</b> 비싸지는 건 '인기 캐릭터'가 아니라 <b>물량이 적은 것</b> — 오래된 경품, 최근에 나온 상품이다.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b class="num">3,625</b><span>분석에 쓴 실제 낙찰 기록</span></div>
+      <div class="kpi"><b class="num">159</b><span>피규어 (스케일·넨도·경품·쿠지)</span></div>
+      <div class="kpi"><b class="num">3</b><span>작품: 귀멸의 칼날 · 주술회전 · 체인소 맨</span></div>
+      <div class="kpi"><b class="num">6개월</b><span>낙찰 기간 2026-06 ~ 12 (야후 옥션)</span></div>
+    </div>
+  </div>
+
+  <div class="ladder" aria-label="유형별 중고가 비교">
+    <h2>크레인 경품만 기준가보다 비싸게 팔린다</h2>
+    <div class="sub">유형별 중고 낙찰가 (가운데값) — 기준가보다 몇 % 비싸거나 싼가</div>
+    <div id="ladder"></div>
+    <div class="axis"><div></div><div id="axis"></div></div>
+  </div>
+</div></section>
+
+<nav class="nav"><div class="wrap">
+  <a href="#process">한 일</a><a href="#findings">핵심 발견</a><a href="#experiment">실험</a><a href="#hypo">가설 결과</a><a href="#charts">그림</a><a href="#next">한계 · 다음</a>
+</div></nav>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>지금까지 한 일: 10단계 중 8단계 완료</h2>
+  <div class="steps" id="steps"></div>
+  <p class="note">최종 발표 2026-12-18 · 남은 일: 행사·서비스·정책 제안 → 3분 30초 발표 덱</p>
+</div></section>
+
+<section class="band alt" id="findings"><div class="wrap">
+  <h2>핵심 발견 7가지</h2>
+  <div class="finds" id="finds"></div>
+</div></section>
+
+<section class="band" id="experiment"><div class="wrap">
+  <h2>실험: 같은 피규어, 파는 조건만 다르면?</h2>
+  <p>설문 대신 야후 옥션 실제 거래 3,265건에서 <b>같은 피규어를 다른 조건으로 판 매물</b>끼리 비교했다. 판매자가 조건을 고른 것이라 완전한 무작위 실험은 아니다(자연 실험).</p>
+  <div class="two" style="margin-top:18px">
+    <div class="ex"><div class="big num">+21%</div><h3>미개봉이면 약 20% 더 비싸다</h3><p>스케일·크레인·쿠지 모두 같은 방향. 뜯는 순간 가치가 약 1/6 사라진다. → 발표 주 실험</p></div>
+    <div class="ex"><div class="big num">+46% → 0%</div><h3>"무료배송"은 공짜가 아니다</h3><p>무료배송 매물은 낙찰가가 46% 높지만, 배송비까지 합친 총액은 거의 같다. 배송비가 가격에 들어가 있다. → 발표 보조 실험</p></div>
+  </div>
+  <p class="note">1엔 시작 경매는 오히려 조금 싸게 끝나는 정도(약 −6%)라 발표에서는 짧게만 언급.</p>
+</div></section>
+
+<section class="band alt" id="hypo"><div class="wrap">
+  <h2>처음 세운 가설은 맞았나</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>결과</th><th>가설</th><th>쉽게 말하면</th></tr></thead>
+    <tbody id="hypo-rows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="charts"><div class="wrap">
+  <h2>그림으로 보기</h2>
+  <div class="figs">
+    <figure><img src="figures/eda_03_age.png" alt="발매 후 경과 개월과 프리미엄율 산점도" loading="lazy"><figcaption>오래될수록 싸진다 — 발매 2년 반 이내만 정가 근처</figcaption></figure>
+    <figure><img src="figures/eda_04_anime_lag.png" alt="애니 방영 후 발매 간격별 프리미엄율" loading="lazy"><figcaption>애니 방영 직후 쏟아진 상품일수록 더 떨어진다</figcaption></figure>
+    <figure><img src="figures/eda_07_kuji.png" alt="쿠지 상별 1회 가격, 중고가, 상자째 1개당 비용" loading="lazy"><figcaption>쿠지 상위상: 뽑는 평균 비용보다 중고가 훨씬 싸다</figcaption></figure>
+    <figure><img src="figures/exp_01_effects.png" alt="세 실험의 효과" loading="lazy"><figcaption>실험: 미개봉은 약 20% 더 비싸다</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>알아둘 한계</h2>
+      <ul>
+        <li>낙찰 기록은 최근 약 6개월치뿐 → 방영 전후로 값이 어떻게 변했는지는 직접 못 봄</li>
+        <li>관계를 보여줄 뿐, "이것 때문에 올랐다"는 인과는 아님</li>
+        <li>크레인 기준가 1,000엔(법정 상한)·쿠지 로트 구성(팬 블로그 집계)은 정한 기준에 따른 값</li>
+        <li>야후 옥션 한 곳 · 메루카리 등 다른 시장은 확인 못 함</li>
+        <li>2026-04부터 야후가 일부 상품의 정가 초과 판매를 제한 — 피규어 해당 여부 미확인</li>
+      </ul>
+    </div>
+    <div>
+      <h2>다음 할 일</h2>
+      <ul>
+        <li><b>제안 만들기</b>: 쿠지 상별 개수·확률 표시, 중고 플랫폼 "실거래가·총액" 표시, 미개봉 보관 서비스 등 대학생이 쓸 만한 것 2~3개</li>
+        <li><b>최종 발표 덱</b> (3분 30초): 가장 놀라운 숫자로 시작 → 뭘 사야 이득인가 → 실험 → 제안</li>
+      </ul>
+      <p class="note">자세한 근거: reports/01_insights.md · 02_experiment.md · notebooks/01~05</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+  const types=[
+    {k:"크레인 경품",s:"1,000엔(경품 상한) 대비",v:.53},
+    {k:"스케일",s:"정가 대비",v:-.34},
+    {k:"넨도로이드",s:"정가 대비",v:-.38},
+    {k:"쿠지 상위상",s:"상자째 1개당 비용 대비",v:-.82}
+  ];
+  const lo=-1,hi=.7,pos=v=>(v-lo)/(hi-lo)*100,z=pos(0);
+  const fmt=v=>(v>0?"+":"−")+Math.round(Math.abs(v)*100)+"%";
+  document.getElementById("ladder").innerHTML=types.map(t=>{
+    const a=Math.min(pos(t.v),z),w=Math.abs(pos(t.v)-z),up=t.v>0;
+    const val=up?`left:calc(${a+w}% + 10px)`:`right:calc(${100-a}% + 10px)`;
+    return `<div class="row"><div class="lab"><b>${t.k}</b><span>${t.s}</span></div><div class="track"><div class="zero" style="left:${z}%"></div><div class="bar ${up?"up":"dn"}" style="left:${a}%;width:${w}%"></div><span class="val num" style="${val}">${fmt(t.v)}</span></div></div>`;
+  }).join("");
+  document.getElementById("axis").innerHTML=[-1,-.5,0,.5].map(v=>`<i style="left:${pos(v)}%">${v===0?"기준가":fmt(v)}</i>`).join("");
+
+  const steps=[
+    ["주제·계획 발표","10월",1],["수집 대상 확정","귀주톱 3작품",1],["데이터 수집","낙찰 4,844건 + 호가 1,944건",1],
+    ["정제","피규어 1개 = 1줄 표",1],["탐색(EDA)","그림 8장",1],["가설 확인·회귀","무엇이 진짜 요인인가",1],
+    ["인사이트","발견 7가지",1],["실험(A/B)","실제 거래로 자연 실험",1],["제안","행사·서비스·정책",0],["최종 덱","12/18 발표",0]
+  ];
+  document.getElementById("steps").innerHTML=steps.map(([t,s,d])=>`<div class="step ${d?"done":""}"><div class="dot"></div><b>${t}</b><span>${d?"완료 · ":"다음 · "}${s}</span></div>`).join("");
+
+  const finds=[
+    ["−34%","스케일·넨도는 대부분 정가보다 싸게 팔린다","정가를 넘긴 건 81개 중 14개뿐. 피규어는 기본적으로 '사면 싸지는 물건'.","스케일 −34%, 넨도로이드 −38% (가운데값)"],
+    ["1년 ≈ −20%","가장 큰 요인은 시간","발매 후 1년이 지날 때마다 약 20%씩 떨어진다. 발매 2년 반 이내 상품만 정가 근처.","다른 조건을 같게 놓고 비교해도 1위 요인"],
+    ["−47% vs −26%","애니 방영 직후에 나온 상품은 더 떨어진다","방영 직후 6개월 안에 나온 상품은 붐을 타고 많이 풀려서, 붐이 끝나면 남는다.","애니 시점 = TV 종영일 / 극장판 개봉 + 1개월"],
+    ["관계 없음","'인기 캐릭터 = 오른다'는 틀렸다","같은 작품 안에서 pixiv 인기와 중고가는 관계가 없다. 넨도는 오히려 주인공(고죠·탄지로)이 싸다 — 그만큼 많이 만들어서.","비싼 넨도 1~3위: 토지·무이치로·미츠리(늦게 나온 인기 조연)"],
+    ["착시","체인소맨·한정판이 비싸 보이는 건 '최근 출시' 덕","따로 보면 덜 떨어지지만, 발매 시기를 같이 보면 차이가 사라진다.","한정판 −27% vs 일반판 −53% → 발매 시기 고려 시 차이 거의 없음"],
+    ["+53%, 1년 ≈ +47%","경품은 반대로 오래될수록 비싸다","크레인 경품은 다시 안 만들고 뽑히는 대로 뜯겨서, 미개봉품이 점점 귀해진다.","29개 중 26개가 1,000엔(경품 상한) 이상에 팔림"],
+    ["상자째 비용의 18%","쿠지 상위상은 뽑지 말고 사라","중고가는 1회 가격의 약 8배지만, 상자를 통째로 사서 확실히 얻는 비용(1개당)보다는 37개 전부 싸다.","예) 주술 C상 스쿠나: 1회 700엔, 66장 중 1장 → 상자째 46,200엔 vs 중고 약 1,400엔"]
+  ];
+  document.getElementById("finds").innerHTML=finds.map(([b,h,p,s])=>`<div class="find"><div class="big num">${b}</div><h3>${h}</h3><p>${p}</p><small>${s}</small></div>`).join("")+
+    `<div class="find"><div class="big num">+30%</div><h3>보너스: 호가는 실제 거래가보다 30% 높다</h3><p>판매 중인 가격(호가)만 보고 시세를 판단하면 비싸게 산다. 크레인 경품은 +43%로 가장 부풀려져 있다.</p><small>호가 5건 이상 피규어 72개 비교</small></div>`;
+
+  const hy=[
+    ["○","H5 출시 후 시간이 지나면 값이 변한다","가장 강한 요인. 스케일·넨도는 떨어지고, 크레인 경품은 오른다"],
+    ["○","(새로 추가) 애니 방영 직후 출시","방영 직후 나온 상품이 더 떨어진다"],
+    ["△","H1 한정판이 더 비싸다","덜 떨어지긴 하지만, 대부분 최근 출시라서 그렇다"],
+    ["△","H3 인기 작품일수록 비싸다","체인소맨이 높지만, 역시 최근 출시 덕"],
+    ["✕","H4 인기 캐릭터일수록 비싸다","관계 없음. 넨도는 오히려 반대"],
+    ["—","H2 재판(다시 생산)","기록이 6개월뿐이라 분석에서 제외"]
+  ];
+  document.getElementById("hypo-rows").innerHTML=hy.map(([m,h,e])=>`<tr><td class="mark">${m}</td><td><b>${h}</b></td><td>${e}</td></tr>`).join("");
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

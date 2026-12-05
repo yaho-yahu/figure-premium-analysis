@@ -11,3 +11,8 @@ references/articles/*
 references/slides-examples/*
 data/raw/*
 !**/.gitkeep
+
+.ipynb_checkpoints/
+
+# API 키
+.env

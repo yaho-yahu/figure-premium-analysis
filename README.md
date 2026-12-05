@@ -1,26 +1,25 @@
 # 서브컬쳐 피규어 중고 프리미엄 분석
 
-데이터분석 입문 수업 과제: **주제 설명 + 데이터분석 계획**을 담은 HTML 슬라이드덱
+데이터분석 기말 프로젝트: 중고 피규어/굿즈의 **프리미엄율**을 실제 데이터로 분석하고, A/B 테스트로 확인한 뒤 행사·서비스·정책을 제안합니다.
 
-- 📽 슬라이드: GitHub Pages (`site/` 폴더가 자동 배포됨)
-- 🎯 주제: 애니·게임 피규어(스케일 / 넨도로이드 / 경품)의 중고 프리미엄은 무엇이 만드는가
+- 📽 계획 발표 슬라이드: https://yaho-yahu.github.io/figure-premium-analysis/ (`site/`가 자동 배포됨)
+- 🗺 진행 상태: [`docs/00_goal.md`](docs/00_goal.md)
 
-> 🔁 **이어서 작업하려면 [`docs/HANDOFF.md`](docs/HANDOFF.md)부터 읽으세요.** 지금까지 한 일, 현재 상태, 다음 할 일, 새 PC 준비 목록이 있어요.
+> 🔁 **이어서 작업하려면 [`docs/HANDOFF.md`](docs/HANDOFF.md)부터 읽으세요.**
 
 ## 폴더 구조
 
 | 경로 | 내용 |
 |---|---|
-| `site/` | **배포되는 슬라이드** (index.html + css/js + 이미지·영상) |
-| `src/manim/` | manim 개념 영상 소스 → `site/assets/media/*.mp4` |
-| `src/charts/` | seaborn 차트 소스 → `site/assets/img/*.svg` |
-| `tools/` | 검증 스크립트 (Playwright 스크린샷·자동 점검) |
-| `docs/` | 주제, 분석 계획, 슬라이드 계획, 결정 로그 |
-| `references/` | 레퍼런스 링크·자료 (이미지·PDF는 저작권 때문에 git 제외) |
-| `data/` | 수집 데이터 (`raw/`는 git 제외) |
-| `archive/` | 이전 시안 |
-| `CLAUDE.md` · `DESIGN.md` · `yaho.md` | Claude 작업 규칙 · 디자인 기준 · 제작 요구사항 |
-
+| `docs/` | 목표·계획·결정 로그·열린 질문 · `guides/`(디자인·제작 기준) · `slides/`(덱 계획) |
+| `src/collect/` | 데이터 수집 코드 |
+| `data/` | `raw/`(원본, git 제외) · `processed/`(분석용) · `experiment/`(A/B) · `README.md`(데이터 사전) |
+| `notebooks/` | 분석 노트북 (정제 → EDA → 검정 → 회귀 → 실험) |
+| `reports/` | 인사이트 · 실험 결과 · 제안서 · `figures/` |
+| `site/` | **배포되는 슬라이드** (`index.html` 계획 덱, `final/` 최종 덱 예정) |
+| `src/manim/` · `src/charts/` | 슬라이드용 manim 영상 · seaborn 차트 소스 |
+| `tools/` | 슬라이드 검증 스크립트 (Playwright) |
+| `references/` · `inbox/` · `archive/` | 레퍼런스 · 임시 투척함 · 이전 시안 |
 ## 다른 PC에서 이어서 작업하기
 
 ```bash
