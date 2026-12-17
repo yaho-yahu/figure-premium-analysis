@@ -240,4 +240,3 @@ table.design small { font-size: 21px; color: var(--muted); }
 .ref-col h3 + ul { margin-bottom: 22px; }
 .ref-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ref-col li { font-size: 21px; line-height: 1.4; color: var(--text-2); }
-.ref-col li i { font-style: normal; font-size: 20px; color: var(--mint-ink); font-weight: 600; margin-left: 6px; white-space: nowrap; }
