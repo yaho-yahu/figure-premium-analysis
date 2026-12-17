@@ -60,7 +60,7 @@
 | `n_sales`, `median_jpy` | 정제 후 낙찰 수, 낙찰가 중앙값(엔) |
 | `median_new_jpy`, `n_new` | 미개봉(NEW)만의 중앙값·건수 |
 | `first_sale`, `last_sale` | 첫/마지막 낙찰일 (2026-06 ~ 12) |
-| `base_jpy`, `base_kind` | 기준가와 종류: 정가 / 크레인 상한 1,000엔 / 쿠지 기댓값 |
+| `base_jpy`, `base_kind` | 기준가와 종류: 정가 / 크레인 평균 획득 비용 추정 3,000엔(12/11, 이전 1,000엔) / 쿠지 기댓값 |
 | `premium_rate` | **낙찰가 중앙값 ÷ 기준가 − 1** (종속변수 Y) |
 | `release_ym`, `months_since_release` | 발매월, 2026-11 기준 경과 개월 (H5) |
 | `is_limited` | 한정 여부 Y/N (스케일만, H1) |

@@ -2,7 +2,7 @@
 '살까 말까 계산기' 페이지 만들기
 - 템플릿: src/charts/calculator_template.html (/*__DATA__*/[] 자리에 피규어 목록을 넣음)
 - 데이터: data/processed/figures.csv (+ 캐릭터 한국어 이름: data/manual/character_popularity.csv)
-- 결과: site/final/calculator/index.html (최종 덱에서 링크·시연)
+- 결과: site/final-deck/calculator/index.html (최종 덱에서 링크·시연)
 사용법: python src/charts/build_calculator.py
 """
 import csv
@@ -43,7 +43,7 @@ def main():
                      "age": round(m / 12, 1) if m is not None else None})
     tpl = (ROOT / "src/charts/calculator_template.html").read_text(encoding="utf-8")
     html = tpl.replace("/*__DATA__*/[]", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/"))   # 데이터 속 '</'가 script 태그를 닫지 않게
-    out = ROOT / "site/final/calculator/index.html"
+    out = ROOT / "site/final-deck/calculator/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print(len(rows), "개 피규어 →", out.relative_to(ROOT), f"({len(html)//1024} KB)")

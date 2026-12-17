@@ -11,7 +11,8 @@
 
 프리미엄율 = 낙찰가 중앙값 ÷ 기준가 − 1
 - 스케일·넨도로이드: 기준가 = 정가(세금 포함)
-- 크레인 경품: 기준가 = 1,000엔 (일본 경품 소매가 상한)
+- 크레인 경품: 기준가 = 3,000엔 = 경품 하나를 뽑는 데 드는 평균 비용 추정
+  (경품 원가 약 900엔(800~1,000엔) ÷ 오락실 원가율 약 30%(25~35%), 12/11 변경. 이전: 경품 소매가 상한 1,000엔)
 - 쿠지: 기준가 = 1회 가격 × 1로트 매수 ÷ 그 상 개수 (그 상 하나를 뽑을 때까지 평균 비용)
 """
 import csv
@@ -28,6 +29,10 @@ RAW, PROC, MANUAL = ROOT / "data/raw", ROOT / "data/processed", ROOT / "data/man
 sys.path.insert(0, str(ROOT / "src/collect"))
 import group_scale as gs          # 11/27에 만든 제목 읽기 규칙(캐릭터·제조사·버전·제외어) 재사용
 import match_figgy as mf          # Figgy 정가 자동 매칭 규칙 재사용
+
+# 크레인 경품 기준가: 손님이 경품 1개를 얻는 데 평균적으로 쓰는 돈(추정)
+# = 경품 원가 약 900엔 ÷ 원가율 약 30% (업계 해설: 원가율 25~35%) → 범위 약 2,300~4,000엔
+CRANE_BASE = 3000
 
 REF_MONTH = "2026-11"             # '발매 후 경과 개월' 계산 기준 (낙찰 기록 마지막 달)
 MIN_SALES = 5                     # 피규어당 낙찰 5건 이상만 분석
@@ -304,7 +309,7 @@ def prize_figures(sold_listings):
              "character": char_of(c["ip"], c["query"]) or char_of(c["ip"], c["name"]), "maker": "반다이 스피리츠", "name": c["name"],
              "release_ym": cand["release"], "is_limited": "", **s}
         if f["type"] == "crane":
-            f.update(base_jpy=1000, base_kind="크레인 상한 1,000엔", info_source="반다이 경품 공식(bsp-prize)")
+            f.update(base_jpy=CRANE_BASE, base_kind="크레인 평균 획득 비용 추정 3,000엔", info_source="반다이 경품 공식(bsp-prize)")
         else:
             lot = lots.get((c["source_id"], c["tier"]), {})
             f.update(kuji_tier=c["tier"], draw_price_jpy=int(cand["price_or_draw_jpy"]),

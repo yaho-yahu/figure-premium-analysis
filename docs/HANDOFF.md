@@ -17,20 +17,30 @@
 - ✅ **EDA 완료** (12/4): `notebooks/02_eda.ipynb`, 그림 `reports/figures/eda_01~08.png`, 공통 스타일 `src/charts/style.py`(Malgun+Yu Gothic, 마이너스는 ASCII)
   - 핵심: 크레인만 기준가 위 · 오래될수록 하락 · 방영 직후 발매 상품 더 하락 · 한정판 −27% vs 일반 −53% · 체인소맨 모든 유형에서 높음 · 넨도는 pixiv 인기 높은 캐릭터가 오히려 낮음(순위상관 −0.46, 주인공 물량 많음?) · 쿠지 상위상 전부 기댓값보다 쌈 · 호가 +27%
 - ✅ **검정·회귀·인사이트 완료** (12/4): `03_tests.ipynb`(요약 `reports/tests_summary.csv`), `04_regression.ipynb`(그림 `reg_01_coef.png`), `reports/01_insights.md`
-  - 다중회귀(스케일+넨도 76개, R² 0.45): **경과 1년 −20%(p<0.001)**, **방영 직후 발매 −23%(p=0.03)**, 체인소맨·한정판·캐릭터 인기는 함께 넣으면 유의하지 않음
+  - 다중회귀(스케일+넨도 78개, R² 0.45, 교차검증 0.28): **경과 1년 −20%(p<0.001)**, **방영 직후 발매 −23%(p=0.03)**, 체인소맨·한정판·캐릭터 인기는 함께 넣으면 유의하지 않음
   - 크레인만 회귀: 경과 1년 **+47%**(p=0.004) — 스케일과 반대
   - statsmodels·scipy를 requirements.txt에 추가
 - ✅ **A/B 실험 완료** (12/4): 설문 대신 실제 낙찰 자연 실험(`05_experiment.ipynb`, `reports/02_experiment.md`) — **E1 미개봉 +21%**(전 유형 유의), **E2 무료배송**: 낙찰가 +46%지만 총액은 ≈0(착시), E3 1엔 시작 −6%(약함)
 - ✅ **총정리 보고서 아티팩트** https://claude.ai/artifact/DJU3utZfQcd29LRa9ZKf4c (원본 `reports/summary.html`)
-- ✅ **제안 초안** (12/4): `reports/03_proposal.md` — ① 대학생 "살까 말까 계산기"(`src/charts/calculator_template.html` + `build_calculator.py` → `site/final/calculator/index.html`, 아티팩트 https://claude.ai/artifact/7ZB1fdTi3pKCDEesU426S3) ② 플랫폼 실거래가·총액·상태 표시 ③ 실물 뽑기 확률·기댓값 공개(한국 게임 확률 공개 의무화 2024-03-22의 확장)
+- ✅ **제안 초안** (12/4): `reports/03_proposal.md` — ① 대학생 "살까 말까 계산기"(`src/charts/calculator_template.html` + `build_calculator.py` → `site/final-deck/calculator/index.html`, 아티팩트 https://claude.ai/artifact/7ZB1fdTi3pKCDEesU426S3) ② 플랫폼 실거래가·총액·상태 표시 ③ 실물 뽑기 확률·기댓값 공개(한국 게임 확률 공개 의무화 2024-03-22의 확장)
   - 계산 규칙: 스케일·넨도 2.4년까지 정가 근처 후 log −0.224/년, 방영 직후 −0.23, 미개봉 ±0.1 / 크레인 +0.29/년 / 쿠지 비복원 추출 확률
-- ✅ **최종 덱 시안** (12/4): `site/final/index.html` + `assets/css/final.css` + `assets/js/final.js` + `assets/js/data.js`(← `src/charts/build_deck_data.py`) — 7장 + 부록 2장, `node tools/verify.mjs file:///.../site/final/index.html` 통과(오프닝 영상 404만)
-  - 5장 manim 영상 `src/manim/final_scenes.py` KujiDraw → `site/final/assets/media/kuji_draw.mp4`
+- ✅ **최종 덱 시안** (12/4): `site/final-deck/index.html` + `assets/css/final.css` + `assets/js/final.js` + `assets/js/data.js`(← `src/charts/build_deck_data.py`) — 7장 + 부록 2장, `node tools/verify.mjs file:///.../site/final-deck/index.html` 통과(오프닝 영상 404만)
+  - 5장 manim 영상 `src/manim/final_scenes.py` KujiDraw → `site/final-deck/assets/media/kuji_draw.mp4`
   - 6장 계산기 iframe(`calculator/index.html#crane`) 발표자 직접 시연, 부록 QR(qrcodejs)
   - 대본 `docs/slides/final_script.md`
   - 표현 정리: 쿠지 59,500엔 = "상자째 사야 확실히 나오는 값(1개당)" (개인이 새 상자를 뽑을 때의 평균은 그 절반쯤) → 계산기·보고서 문구 수정
 - ✅ 오프닝 영상용 사진 저장 (12/4): `references/images/opening/` — `01_protagonist_plush.png`(주인공: 앉은 인형), `02_nesoberi_crane_prize.png`(크레인에 넣을 네소베리), `03_both_together.png`(둘이 함께) · git 제외 폴더라 다른 PC로는 따로 옮겨야 함
-- 다음: ① 오프닝 영상(위 사진 → Google Flow, Chrome 로그인 필요) → `site/final/assets/media/opening.mp4` ② 사용자 덱 검토 ③ "마무리" 때 커밋·push → Pages 배포 (`/final/`)
+- ✅ **최종 덱 v3** (12/11): 과제 흐름 "상관관계 → 병목 → 가설 → A/B 설계" → 7장 병목·가설, 8장 A/B 설계(6요소·표본 약 1,000명·결정 규칙), 쿠지 유지 · 숫자 카운트 반올림 버그 수정(발표 화면에서 % 가 0%로 끝나던 문제) · 모든 애니메이션 2초 안(`MAX_MS`) · 폴더 `site/final-deck/` + 맨 위 `최종발표덱_열기.bat` · 대본 v3(말 약 690자)
+- ✅ **최종 덱 v2** (12/11, 발표 공지 "데이터분석 및 A/B테스트로 비전과 방향성 제시" 반영): 7장 **A/B 테스트**(과거 실거래 자연 실험) 추가, 8장 제안 → **비전과 방향성**(계산기 시연 + 작은 QR `#qr2`, 다음 단계 무작위 A/B 설계), 9장 "크레인·쿠지는 뽑지 말고 사라" · 대본 재작성(약 3분 15~25초) · `final_deck.md` v2 · 계산기 크레인 상승률 34% → 47%(회귀와 일치)
+- ✅ **크레인 기준가 1,000 → 3,000엔** (12/11, 사용자): `src/clean/build_dataset.py`의 `CRANE_BASE` → 노트북 01~05 재실행, 덱 데이터·계산기 재생성, 크레인 −49%. 리포트·대본·덱 3장·부록·summary.html·data README·data_sources·links 반영
+- ✅ **덱 애니메이션 2배 속도** (12/11): `final.js` `SPEED = 2` (오프닝 영상 제외)
+- ✅ **분석 보충** (12/11, 수업 5주차 z점수·이상치 / 6주차 차트·과적합 기준): `01_clean` 가격이상치 보고(161건, 전후 중앙값 6,468→6,400엔) · `02_eda` 9절 분포·z/IQR 후보 목록(`eda_09_distribution.png`), 10절 유형 안 z점수(`eda_10_type_z.png`) · `04_regression` 5절 5겹 교차검증 R² 0.28 · `style.save(n=)`로 모든 그림에 n · `reports/01_insights.md` "데이터 품질 점검" 절 · 덱 부록 2장 문구 반영
+- ✅ **오프닝 영상** (12/8): Google Flow(Omni 1.2 Flash)로 8초 2편 생성 → PyAV로 이어 붙여 16초 `site/final-deck/assets/media/opening.mp4` (720p, 효과음 포함)
+  - 1차 시안(8초 1편)은 빈털터리 표현 약하고 네소베리 모양 틀려서 폐기 → 03 사진 추가 + 네소베리 생김새 상세 프롬프트로 재생성 (크레딧 24+48)
+  - 원본 2편: `references/images/opening/flow/part1_fail.mp4`, `part2_broke.mp4` (git 제외)
+  - 덱: video `muted` 제거, 소리 자동재생이 막히면 음소거 재생 → 첫 키 입력(F) 때 소리 켜고 처음부터. 자리 표시가 안 사라지던 CSS 버그(`.video-ph[hidden]`) 수정
+  - 검증: 로컬 서버(`python -m http.server 8765 --directory site`)로 verify 통과 (file:// 에서는 mp4가 404로 잡힘)
+- 다음: ① 사용자: 영상 소리(인형 목소리 없는지) 확인 ② 1장이 길어져 리허설로 3분 30초 맞추기 ③ "마무리" 때 커밋·push
 
 ## 이전 상태 (2026-11-28)
 - ✅ 수집 거의 완료: 스케일 낙찰(11/27) + 경품·쿠지 낙찰 2,535건 + 호가 1,063건(11/28). 남은 것: 넨도(ValueAlmanac), 사용자 시트(Q15)

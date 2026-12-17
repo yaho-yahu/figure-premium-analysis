@@ -24,7 +24,7 @@
 | `data/README.md` | 데이터 사전 (컬럼 정의) — 컬럼이 생기거나 바뀌면 갱신 |
 | `notebooks/` | 분석 노트북, 번호순 실행: `01_clean` → `02_eda` → `03_tests` → `04_regression` → `05_experiment` |
 | `reports/` | 결과 글: `01_insights.md`, `02_experiment.md`, `03_proposal.md` · 그림은 `reports/figures/` |
-| `site/` | 슬라이드 (GitHub Pages). `index.html` = 계획 덱(제출 URL, 건드리지 않기), `final/` = 최종 덱 |
+| `site/` | 슬라이드 (GitHub Pages). `index.html` = 계획 덱(제출 URL, 건드리지 않기), `final-deck/` = 최종 덱 (열기: 맨 위 `최종발표덱_열기.bat` 더블클릭) |
 | `src/manim/`, `src/charts/` | 슬라이드용 manim 영상 · seaborn 차트 소스 → `site/assets/` |
 | `tools/` | 슬라이드 검증: `node tools/verify.mjs`, `node tools/motion.mjs` |
 | `references/` | 레퍼런스 (링크는 `links.md`) |

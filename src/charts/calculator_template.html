@@ -121,7 +121,7 @@ input[type=range]{width:100%;accent-color:#00c483;height:32px}
     <div class="tag" id="fout" aria-live="polite"></div>
   </section>
 
-  <p class="foot">데이터: 야후 옥션 실제 낙찰가 2026-06~12(정제 후 3,625건), 넨도로이드는 ValueAlmanac. 쿠지 로트 구성은 팬 블로그 비공식 집계. 계산은 우리 분석의 평균적인 경향(스케일·넨도: 발매 2년 반까지 정가 근처, 이후 1년에 약 20% 하락 / 방영 직후 상품 약 20% 추가 하락 / 미개봉 약 20% 비쌈 / 크레인 경품: 1년에 약 34% 상승)이며 개별 상품의 미래 가격을 보장하지 않습니다.</p>
+  <p class="foot">데이터: 야후 옥션 실제 낙찰가 2026-06~12(정제 후 3,625건), 넨도로이드는 ValueAlmanac. 쿠지 로트 구성은 팬 블로그 비공식 집계. 계산은 우리 분석의 평균적인 경향(스케일·넨도: 발매 2년 반까지 정가 근처, 이후 1년에 약 20% 하락 / 방영 직후 상품 약 20% 추가 하락 / 미개봉 약 20% 비쌈 / 크레인 경품: 1년에 약 47% 상승)이며 개별 상품의 미래 가격을 보장하지 않습니다.</p>
 </div>
 
 <script>
@@ -155,13 +155,13 @@ function crane() {
   const c = segVal("cpseg"), per = c === 500 ? 500 / 3 : c, n = +$("cn").value, u = +$("cu").value, age = segVal("caseg");
   $("cnv").textContent = n;
   const spent = c === 500 ? Math.ceil(n / 3) * 500 : n * c, limit = Math.floor(u / per), over = spent >= u;
-  const future = u * Math.exp(0.29 * 1);   // 크레인 경품: 1년에 약 34% 상승 경향
+  const future = u * Math.exp(0.388 * 1);   // 크레인 경품: 1년에 약 47% 상승 경향 (04_regression 4절 경과연수 계수 0.388)
   $("cout").innerHTML = `<div class="verdict">${over ? "<em>그만! 중고로 사세요</em>" : `${Math.max(0, limit - n)}번까지만 더`}</div>
     <p class="why">${over ? `이미 ${yen(spent)}(${won(spent)})을 써서 중고 시세 ${yen(u)}를 넘었어요. 지금부터는 뽑을수록 손해예요.` : `중고 시세가 ${yen(u)}라서, 총 <b class="num">${limit}</b>번(${yen(limit * per)})을 넘기면 중고로 사는 게 더 싸요.`}
     ${age === 0 ? " 그리고 크레인 경품은 <b>시간이 지날수록 비싸지는</b> 편이라, 갖고 싶다면 신상일 때 사는 게 유리해요." : " 이미 나온 지 꽤 된 경품이라 중고 시세가 오른 상태일 수 있어요. 미개봉 여부를 꼭 확인하세요."}</p>
     <div class="big"><div><b class="num">${yen(spent)}</b><span>지금까지 쓴 돈</span></div><div><b class="num">${limit}회</b><span>여기까지가 본전 (중고 시세)</span></div></div>
     ${bars([["쓴 돈", spent], ["중고 시세", u, true], ["1년 뒤 예상", future]])}
-    <p class="src">우리 데이터: 크레인 경품 29개 중 26개가 1,000엔(경품 상한) 이상에 팔렸고, 오래된 경품일수록 비쌌어요.</p>`;
+    <p class="src">우리 데이터: 크레인 경품 29개의 중고 시세 가운데값은 1,530엔으로, 경품 하나를 뽑는 평균 비용(추정 약 3,000엔: 경품 원가 ÷ 오락실 원가율 약 30%)의 절반 수준이에요. 오래된 경품일수록 비쌌어요.</p>`;
 }
 
 function scale() {
@@ -197,7 +197,7 @@ function findOne(id) {
   } else if (d.t === "crane") {
     v = "<em>" + Math.floor(d.med / 200) + "회(200엔)까지만</em>";
     why = `중고 시세 ${yen(d.med)}. 1회 200엔 기준 ${Math.floor(d.med / 200)}번을 넘기면 중고가 더 싸요.`;
-    b = [["경품 상한", 1000], ["중고 시세", d.med, true]];
+    b = [["뽑는 평균 비용(추정)", 3000], ["중고 시세", d.med, true]];
   } else {
     const pr = d.med / d.base - 1;
     v = pr > 0 ? "<em>정가보다 비싸요</em>" : pr > -0.2 ? "정가 근처" : "<em>정가보다 꽤 싸요</em>";

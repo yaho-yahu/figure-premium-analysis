@@ -8,7 +8,11 @@
 - [ValueAlmanac](https://valuealmanac.com) — 넨도로이드·figma 야후 옥션 낙찰가 아카이브 (인용 시 판매 수 + 데이터 기준일 함께)
 - [Figgy](https://www.figgy.jp) — 피규어 정가·발매일·제조사
 - [バンプレストナビ](https://bsp-prize.jp) — 반다이 경품 목록·등장 시기
-- [JAIA 메디아 안내](https://jaia.jp/) — 크레인 경품 소매가 상한 1,000엔 (2022-03 개정)
+- [JAIA 메디아 안내](https://jaia.jp/) — 크레인 경품 소매가 상한 1,000엔 (2022-03 개정) → 경품 원가 범위 근거
+- [ゲームセンターがなぜ今も生き残っているのか (note)](https://note.com/juicy_ixia480/n/n0842842f441b) — 크레인 원가율 25~30%, 원가 800엔 경품이면 매출 약 3,200엔 → **크레인 기준가 3,000엔(평균 획득 비용 추정)** 근거 (비공식 해설)
+- [クレーンゲームの「原価率」「ペイアウト率」 (Game Arcadia)](https://game-geeks.blog.jp/archives/11586288.html) — 원가율 계산식, 이상적 원가율 30% 안팎 (비공식 해설)
+- [UFOキャッチャーの原価率 (Yahoo!知恵袋)](https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1120279496) — 대형 운영사 25~35% (Q&A 답변, 비공식)
+- [クレーンゲームで1つの景品を取るのに使った最高金額 (合同会社CGP)](https://cgp-corp.co.jp/) — 이용자 설문, 최빈 응답 3,000엔 (최고 금액 기준이라 보조 근거)
 - 야후 옥션 낙찰 기록 — Firecrawl 야후 옥션 도구로 수집 (최근 약 180일)
 - 쿠지 1로트 구성(총 매수·상별 개수) 출처 → `data/manual/kuji_lot.csv`의 `source` 칸: [kimetsu-net.com](https://kimetsu-net.com/) (귀멸 쿠지 로트·아소트 정리), [chara-collection.com](https://chara-collection.com/) (주술 쿠지), [meli-melo.blog.jp](https://meli-melo.blog.jp/) (아소트 수), kujimap.com·Yahoo!知恵袋(검색 결과 요약문). 모두 팬 블로그·비공식 → 발표 시 "비공식 집계" 표기
 

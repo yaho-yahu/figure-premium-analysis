@@ -45,7 +45,10 @@ def zero_line(ax, axis="y", label="기준가 = 0%"):
                         textcoords="offset points", ha="right", fontsize=9, color=MUTED)
 
 
-def save(fig, name, note="실제 데이터: 야후 옥션 낙찰가 2026-06~12 (Firecrawl 수집)"):
+def save(fig, name, note="실제 데이터: 야후 옥션 낙찰가 2026-06~12 (Firecrawl 수집)", n=None):
+    # n = 그림에 쓴 개수 (차트 점검 4문: 몇 개로 그린 그림인가) → 출처 줄 끝에 붙임
+    if n is not None:
+        note = f"{note} · n = {n:,}" if note else f"n = {n:,}"
     if note:
         fig.text(0.01, -0.03, note, fontsize=8, color=MUTED, ha="left", va="top")   # 축 라벨 아래로
     FIG.mkdir(parents=True, exist_ok=True)

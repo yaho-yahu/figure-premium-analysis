@@ -16,7 +16,7 @@
 | `data/` | `raw/`(원본, git 제외) · `processed/`(분석용) · `experiment/`(A/B) · `README.md`(데이터 사전) |
 | `notebooks/` | 분석 노트북 (정제 → EDA → 검정 → 회귀 → 실험) |
 | `reports/` | 인사이트 · 실험 결과 · 제안서 · `figures/` |
-| `site/` | **배포되는 슬라이드** (`index.html` 계획 덱, `final/` 최종 덱 예정) |
+| `site/` | **배포되는 슬라이드** (`index.html` 계획 덱, `final-deck/` 최종 발표 덱) |
 | `src/manim/` · `src/charts/` | 슬라이드용 manim 영상 · seaborn 차트 소스 |
 | `tools/` | 슬라이드 검증 스크립트 (Playwright) |
 | `references/` · `inbox/` · `archive/` | 레퍼런스 · 임시 투척함 · 이전 시안 |

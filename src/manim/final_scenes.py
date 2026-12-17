@@ -6,7 +6,7 @@ KujiDraw: 레제편 쿠지 A상 — 70장 중 1장. 중고 시세(16,499엔)만�
 
 렌더:
   python -m manim -qh --format=mp4 -o kuji_draw src/manim/final_scenes.py KujiDraw
-  → media/videos/final_scenes/1080p60/kuji_draw.mp4 를 site/final/assets/media/ 로 복사
+  → media/videos/final_scenes/1080p60/kuji_draw.mp4 를 site/final-deck/assets/media/ 로 복사
 """
 from manim import (
     DOWN, LEFT, RIGHT, UP, UL, FadeIn, FadeOut, Indicate, LaggedStart, Rectangle, RoundedRectangle,

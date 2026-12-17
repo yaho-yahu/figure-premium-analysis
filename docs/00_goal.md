@@ -18,8 +18,8 @@
 | 5 | 가설 검정 · 회귀 (H1·H3·H4·H5, H2 재판은 제외) | `notebooks/03_*`, `04_*` | ✅ 완료 (12/4) |
 | 6 | 인사이트 정리 | `reports/01_insights.md` | ✅ 완료 (12/4) — 인사이트 7개 |
 | 7 | A/B 테스트 설계 · 실행 · 분석 | `docs/04_experiment_plan.md`, `data/experiment/`, `notebooks/05_*`, `reports/02_experiment.md` | ✅ 완료 (12/4) — 실제 낙찰 데이터 자연 실험, E1 미개봉·E2 무료배송 채택 |
-| 8 | 행사·서비스·정책 제안 | `reports/03_proposal.md` | ✅ 초안 (12/4) — 계산기(`site/final/calculator/`) + 플랫폼 + 정책, 행사 제외 |
-| 9 | 최종 발표 덱 | `site/final/` (계획: `docs/slides/final_deck.md`) | ⏳ 시안 완성 (12/4) — 7장+부록 2장, 오프닝 영상만 남음 (사진 → Flow) · 대본 `docs/slides/final_script.md` |
+| 8 | 행사·서비스·정책 제안 | `reports/03_proposal.md` | ✅ 초안 (12/4) — 계산기(`site/final-deck/calculator/`) + 플랫폼 + 정책, 행사 제외 |
+| 9 | 최종 발표 덱 | `site/final-deck/` (계획: `docs/slides/final_deck.md`) | ⏳ v3 (12/11) — 과제 흐름(상관관계 → 병목 → 가설 → A/B 설계) 반영 10장+부록 2장, 폴더 `site/final-deck/`, 오프닝 영상 16초 완료 (12/8), 리허설 남음 · 대본 `docs/slides/final_script.md` |
 
 ## 마감 · 일정 (1인 프로젝트)
 - **최종 발표: 2026-12-18 (목)**, 제출물 = HTML 슬라이드덱
