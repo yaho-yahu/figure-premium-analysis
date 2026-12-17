@@ -4,6 +4,7 @@
 > 전체 단계와 진행 상태는 `00_goal.md`, 답이 필요한 질문은 `questions.md`.
 
 - 슬라이드(계획 덱): https://yaho-yahu.github.io/figure-premium-analysis/
+- 슬라이드(최종 덱, 제출 링크): https://yaho-yahu.github.io/figure-premium-analysis/final-deck/
 - 저장소: https://github.com/yaho-yahu/figure-premium-analysis
 
 ## 지금 상태 (2026-12-04)
@@ -30,6 +31,16 @@
   - 대본 `docs/slides/final_script.md`
   - 표현 정리: 쿠지 59,500엔 = "상자째 사야 확실히 나오는 값(1개당)" (개인이 새 상자를 뽑을 때의 평균은 그 절반쯤) → 계산기·보고서 문구 수정
 - ✅ 오프닝 영상용 사진 저장 (12/4): `references/images/opening/` — `01_protagonist_plush.png`(주인공: 앉은 인형), `02_nesoberi_crane_prize.png`(크레인에 넣을 네소베리), `03_both_together.png`(둘이 함께) · git 제외 폴더라 다른 PC로는 따로 옮겨야 함
+- ✅ **최종본 배포** (12/18, 사용자 "최종본으로 다 올려줘"): GitHub Pages(…/final-deck/) + 수업 사이트(…/present?i=18) 같은 내용 · 대본 최종본 `docs/slides/final_script.md`(예상 약 3분 10초) · 오프닝 소리 안전장치 포함
+- ✅ **7~10장 쉬운 말 + 오프닝 멘트(대본 v4) + 재업로드** (12/18): 대본 말하는 부분 약 1,000자 → 약 3분 30초에 가까움, 리허설로 확인 필요
+- ✅ **7·8장 재구성(한 장에 한 문장) + 9장 3단계 문구 + 재업로드** (12/18): 단일 HTML 3,190,552바이트
+- ✅ **비전 슬라이드 "지표 1개 + 3단계" · 5·8장 꼬리표 + 재업로드** (12/18, 같은 반 우수 발표 3개 비교 후)
+- ✅ **사용자 피드백 6개 반영 + 재업로드** (12/18): 바닥글(1·2장), 3장 예시 문구 삭제, 6장 쿠지 A상·manim 영상 재렌더(`src/manim/final_scenes.py`, 5.9초), 10장 2배속 · 단일 HTML 3,186,905바이트
+- ✅ **표지 이미지 삭제 · 애니메이션 4배속(1초 안) · 쿠지 영상 6배속 + 재업로드** (12/18): 단일 HTML 3,549,378바이트
+- ✅ **제품 사진 4장 넣기 + 재업로드** (12/18): `site/final-deck/assets/img/products/` (덱용 압축본), 3장 4칸 카드·8장 예시 화면 · 단일 HTML 3,645,165바이트 · `build_single.py`가 `assets/img/` 덱 전용 이미지도 넣도록 수정
+- ✅ **부록 2장 삭제 + 재업로드** (12/18, 사용자): 덱 본문 10장만 · `final.js`의 큰 QR 빌더 제거 · 수업 사이트 같은 id로 교체 확인(10 / 10)
+- ✅ **수업 사이트(Deck Showcase) 업로드** (12/18): 확인 주소 https://deck-showcase-alpha.vercel.app/present?i=18 (자료 id 5db12524-d2e5-4bb8-964b-03bb3d305ec0) · 조건: 단일 HTML ≤ 4,000,000바이트, 샌드박스 iframe → `python tools/build_single.py`로 `dist/final-deck-single.html`(약 3.4MB, 영상 재압축·이미지/스크립트/계산기 인라인) 생성 후 API로 전송(source=agent) · **덱을 고치면 build_single.py 다시 실행 → 같은 요청 재전송하면 교체됨(id 유지)** · 학번은 파일에 저장하지 않음(업로드할 때만 입력)
+- ✅ **최종 덱 배포** (12/18, 커밋 7e9484b): 제출 링크 **https://yaho-yahu.github.io/figure-premium-analysis/final-deck/** · 이후 수정은 push하면 같은 주소에 1분 안팎으로 반영 · 실제 주소에서 오프닝 영상 재생 확인(verify의 mp4 "실패"는 큰 영상 다운로드 중 페이지를 닫아서 생기는 표시, curl 200/206 정상)
 - ✅ **최종 덱 v3** (12/11): 과제 흐름 "상관관계 → 병목 → 가설 → A/B 설계" → 7장 병목·가설, 8장 A/B 설계(6요소·표본 약 1,000명·결정 규칙), 쿠지 유지 · 숫자 카운트 반올림 버그 수정(발표 화면에서 % 가 0%로 끝나던 문제) · 모든 애니메이션 2초 안(`MAX_MS`) · 폴더 `site/final-deck/` + 맨 위 `최종발표덱_열기.bat` · 대본 v3(말 약 690자)
 - ✅ **최종 덱 v2** (12/11, 발표 공지 "데이터분석 및 A/B테스트로 비전과 방향성 제시" 반영): 7장 **A/B 테스트**(과거 실거래 자연 실험) 추가, 8장 제안 → **비전과 방향성**(계산기 시연 + 작은 QR `#qr2`, 다음 단계 무작위 A/B 설계), 9장 "크레인·쿠지는 뽑지 말고 사라" · 대본 재작성(약 3분 15~25초) · `final_deck.md` v2 · 계산기 크레인 상승률 34% → 47%(회귀와 일치)
 - ✅ **크레인 기준가 1,000 → 3,000엔** (12/11, 사용자): `src/clean/build_dataset.py`의 `CRANE_BASE` → 노트북 01~05 재실행, 덱 데이터·계산기 재생성, 크레인 −49%. 리포트·대본·덱 3장·부록·summary.html·data README·data_sources·links 반영

@@ -23,16 +23,14 @@
     <h1 class="display a-in">중고 피규어,<br>살까 말까?</h1>
     <p class="lead a-in">귀멸 · 주술 · 체인소맨 피규어<br>실제 거래 3,625건으로 본 중고 가격의 조건</p>
   </div>
-  <div class="cover-right">
-    <img class="flow-img final-cover a-in" src="../assets/img/flow/cover.jpg" alt="진열장 위의 오리지널 디자인 피규어 (Google Flow 생성 이미지)">
-  </div>
-  <div class="footer"><span>문헌정보학과 이도원 · 202306278 · 2026.12</span><span class="pageno"></span></div>
+  <div class="footer"><span>문헌정보학과 이도원 · 202306278</span><span class="pageno"></span></div>
 </section>
 
 <!-- 2. 훅: 내 경험 -->
 <section class="slide bg-ink hook" data-anim="hook">
   <div class="hook-video a-in">
     <video id="opening" src="assets/media/opening.mp4" playsinline preload="auto"></video>
+    <button class="sound-hint" id="sound-hint" hidden>🔇 클릭하면 소리</button>
     <div class="video-ph" id="opening-ph"><b>오프닝 영상 (16초)</b><span>assets/media/opening.mp4 를 찾지 못함</span></div>
   </div>
   <div class="hook-side">
@@ -48,7 +46,7 @@
     <div class="story a-in">그러나<br>단종된 아크릴은 <b>정가의 3배</b>를 주고 샀다</div>
   </div>
   <h1 class="display hook-title a-late">중고 굿즈의 <em>값</em>은 무엇이 정할까?</h1>
-  <div class="footer"><span>문헌정보학과 이도원 · 202306278 · 2026.12</span><span class="pageno"></span></div>
+  <div class="footer"><span></span><span class="pageno"></span></div>
 </section>
 
 <!-- 2. 질문과 데이터 -->
@@ -64,11 +62,12 @@
     <div class="kpi a-in"><b class="num" data-count="4">0</b><span>가지 유형</span></div>
   </div>
   <div class="types">
-    <div class="type a-late"><img src="../assets/img/flow/scale.jpg" alt="스케일 피규어 예시(오리지널 이미지)"><b>스케일</b><span>실제 비율 고급 피규어 · 정가 대비</span></div>
-    <div class="type a-late"><img src="../assets/img/flow/chibi.jpg" alt="넨도로이드 예시(오리지널 이미지)"><b>넨도로이드</b><span>2~3등신 · 정가 대비</span></div>
-    <div class="type a-late"><img src="../assets/img/flow/prize.jpg" alt="경품 피규어 예시(오리지널 이미지)"><b>크레인 · 쿠지 경품</b><span>뽑기로 얻는 경품 · 뽑는 비용 대비</span></div>
+    <div class="type a-late"><img src="assets/img/products/scale_makima.jpg" alt="스케일 피규어 사진"><b>스케일</b><span>실제 비율 고급 피규어</span><small>정가 대비</small></div>
+    <div class="type a-late"><img src="assets/img/products/nendo_toji.jpg" alt="넨도로이드 사진"><b>넨도로이드</b><span>2~3등신 미니 피규어</span><small>정가 대비</small></div>
+    <div class="type a-late"><img src="assets/img/products/crane_himejima.jpg" alt="크레인 경품 사진"><b>크레인 경품</b><span>오락실 크레인 게임 경품</span><small>뽑는 비용 대비</small></div>
+    <div class="type a-late"><img class="kuji-img" src="assets/img/products/kuji_board.jpg" alt="쿠지 경품판 매장 사진"><b>쿠지</b><span>한 장에 700~900엔, A상부터 등급별 경품 뽑기</span><small>매장 경품판 · 상자째 비용 대비</small></div>
   </div>
-  <div class="footer"><span>프리미엄율 = 중고 낙찰가(가운데값) ÷ 기준가 − 1</span><span class="pageno"></span></div>
+  <div class="footer"><span>프리미엄율 = 중고 낙찰가(가운데값) ÷ 기준가 − 1 · 상품 사진 © 각 권리자(제조사 공식 이미지) · 쿠지판: 매장 사진(최애의 아이 쿠지)</span><span class="pageno"></span></div>
 </section>
 
 <!-- 3. 답①: 대부분 싸진다 -->
@@ -86,7 +85,7 @@
 <!-- 4. 답②: 인기가 아니라 시간·물량 -->
 <section class="slide bg-white" data-anim="age">
   <div class="head">
-    <span class="pill pill-ink">분석 ②</span>
+    <div class="pill-row"><span class="pill pill-ink">분석 ②</span><span class="caveat">관계일 뿐 · 원인 단정 아님</span></div>
     <h2 class="display">값을 정하는 건 인기가 아니라 시간과 물량</h2>
   </div>
   <div class="age-row">
@@ -111,9 +110,9 @@
     <h2 class="display">쿠지 A상은 뽑지 말고 사라</h2>
   </div>
   <div class="kuji-row">
-    <div class="video-card a-in"><video src="assets/media/kuji_draw.mp4" muted playsinline preload="auto"></video></div>
+    <div class="video-card a-in"><video src="assets/media/kuji_draw.mp4" data-rate="1.25" muted playsinline preload="auto"></video></div>
     <div class="kuji-facts">
-      <div class="fact a-late"><b class="num">27%</b><span>중고값(16,499엔)만큼 뽑았을 때 레제 A상이 나올 확률</span></div>
+      <div class="fact a-late"><b class="num">27%</b><span>중고값(16,499엔)만큼 뽑았을 때 쿠지 A상이 나올 확률</span></div>
       <div class="fact a-late"><b class="num">37 / 37</b><span>조사한 쿠지 상위상 전부, 중고로 사는 게 상자째 뽑는 것보다 쌌다</span></div>
       <div class="fact a-late"><b class="num">18%</b><span>중고가는 상자째 비용의 가운데값 18% 수준</span></div>
     </div>
@@ -121,165 +120,94 @@
   <div class="footer"><span>실제 데이터 · 쿠지 상 37개 · 1로트 구성은 팬 블로그 비공식 집계 · 확률은 새 상자 기준</span><span class="pageno"></span></div>
 </section>
 
-<!-- 7. 병목 → 가설 (분석에서 찾은 문제 + 과거 실거래 비교로 확인) -->
-<section class="slide bg-white" data-anim="ab">
+<!-- 7. 병목 → 가설 (주인공: 호가 +30% 하나, 나머지 둘은 작은 근거) -->
+<section class="slide bg-white" data-anim="bottleneck">
   <div class="head">
     <span class="pill pill-ink">병목 → 가설</span>
-    <h2 class="display">문제는 사는 순간, <span class="mark">진짜 시세가 안 보인다</span>는 것</h2>
+    <h2 class="display">실제 판매 가격, <span class="mark">찾기 귀찮아서</span> 안 본다</h2>
   </div>
-  <p class="ev-label a-in">근거 · 과거 실거래로 같은 피규어끼리 비교</p>
-  <div class="ev-row">
-    <div class="ab-card ev a-in">
-      <div class="ab-q">호가 vs 실거래</div>
-      <div class="ab-bars">
-        <div class="ab-bar"><span class="ab-k"><i>A</i>실제 거래가</span><div class="ab-track"><i class="ab-fill" style="width:60%"></i></div><b class="ab-v num">기준</b></div>
-        <div class="ab-bar"><span class="ab-k"><i class="b">B</i>판매 중 호가</span><div class="ab-track"><i class="ab-fill hi" style="width:78%"></i></div><b class="ab-v num up">+30%</b></div>
-      </div>
-      <p class="ab-take">올려 둔 값은 <em>30% 부풀려져</em> 있다</p>
-    </div>
-    <div class="ab-card ev a-in">
-      <div class="ab-q">개봉 vs 미개봉</div>
-      <div class="ab-bars">
-        <div class="ab-bar"><span class="ab-k"><i>A</i>개봉</span><div class="ab-track"><i class="ab-fill" style="width:60%"></i></div><b class="ab-v num">기준</b></div>
-        <div class="ab-bar"><span class="ab-k"><i class="b">B</i>미개봉</span><div class="ab-track"><i class="ab-fill hi" style="width:72.6%"></i></div><b class="ab-v num up">+21%</b></div>
-      </div>
-      <p class="ab-take">같은 피규어도 <em>상태별 시세</em>가 다르다</p>
-    </div>
-    <div class="ab-card ev a-in">
-      <div class="ab-q">배송비 별도 vs 무료배송</div>
-      <div class="ab-bars">
-        <div class="ab-bar"><span class="ab-k"><i>A</i>배송비 별도</span><div class="ab-track"><i class="ab-fill" style="width:60%"></i></div><b class="ab-v num">기준</b></div>
-        <div class="ab-bar"><span class="ab-k"><i class="b">B</i>무료 · 낙찰가</span><div class="ab-track"><i class="ab-fill hi" style="width:87.6%"></i></div><b class="ab-v num up">+46%</b></div>
-        <div class="ab-bar"><span class="ab-k"><i class="b">B</i>무료 · 총액</span><div class="ab-track"><i class="ab-fill" style="width:60.6%"></i></div><b class="ab-v num">≈ 0</b></div>
-      </div>
-      <p class="ab-take">보이는 값 ≠ <em>실제로 내는 값</em></p>
-    </div>
+  <div class="bn-row">
+    <div class="price-tag ask a-in"><span class="pt-k">판매자가 올려 둔 가격</span><b class="num">13,000엔</b><small>보통 이걸 보고 산다</small></div>
+    <div class="bn-mid a-in"><b class="num" id="bn-pct">+30%</b><span>부풀려져 있다</span></div>
+    <div class="price-tag sold a-in"><span class="pt-k">실제 판매 가격</span><b class="num">10,000엔</b><small>판매완료 글을 뒤져야 보인다</small></div>
+  </div>
+  <p class="bn-note a-in">예시 금액 · 직접 조사한 결과: 올려 둔 가격이 실제 판매 가격보다 평균 +30% (피규어 72개)</p>
+  <div class="bn-sub">
+    <div class="bn-chip a-late"><b>직접 찾으려면</b>판매완료 글을 하나하나 검색 → <em>귀찮아서 안 본다</em></div>
+    <div class="bn-chip a-late"><b>무료배송</b>공짜가 아니라 <em>배송비가 가격 안에</em> 들어 있음</div>
   </div>
   <div class="hypo a-late">
     <span class="hypo-k">가설</span>
-    <p>사는 화면에 <b>최근 실거래가(상태별)와 배송비 포함 총액</b>을 보여주면, <em>시세보다 비싸게 사는 일이 줄어든다</em></p>
+    <p><b>구매 화면에 실제 판매 가격</b>이 바로 드러나면, <em>덜 비싸게 살 것이다</em></p>
   </div>
-  <div class="footer"><span>실제 데이터 · 호가: 피규어 72개 호가 vs 낙찰 가운데값 · 미개봉·무료배송: 낙찰 3,265건 같은 피규어끼리 비교(판매자가 조건을 골라 무작위는 아님)</span><span class="pageno"></span></div>
+  <div class="footer"><span>실제 데이터 · 야후 옥션 판매 중 가격 vs 낙찰가(피규어 72개) · 무료배송: 낙찰 3,265건 같은 피규어끼리 비교</span><span class="pageno"></span></div>
 </section>
 
-<!-- 8. A/B 테스트 설계 -->
+<!-- 8. A/B 테스트 설계 (주인공: A/B 화면 차이 한 줄 + 지표) -->
 <section class="slide bg-mint" data-anim="design">
   <div class="head">
-    <span class="pill pill-ink">A/B 테스트 설계</span>
-    <h2 class="display">호가만 vs 실거래가 함께, 무작위로 2주</h2>
+    <div class="pill-row"><span class="pill pill-ink">A/B 테스트 설계</span><span class="caveat">설계안 · 실험 미실시</span></div>
+    <h2 class="display">B 구매 화면에 <span class="mark">실제 판매 가격</span>을 더하면?</h2>
   </div>
-  <div class="design-row">
-    <div class="mocks">
+  <div class="ab2-row">
+    <div class="ab2-mocks">
       <div class="mock a-in">
         <span class="mock-tag">A · 지금 화면</span>
-        <div class="mock-img">피규어 사진</div>
+        <img class="mock-img" src="assets/img/products/scale_makima.jpg" alt="예시 상품 사진">
         <b class="mock-name">스케일 피규어 · 미개봉</b>
         <div class="mock-price num">12,000엔</div>
         <small>+ 배송비 800엔</small>
       </div>
       <div class="mock b a-in">
         <span class="mock-tag">B · 바꾼 화면</span>
-        <div class="mock-img">피규어 사진</div>
+        <img class="mock-img" src="assets/img/products/scale_makima.jpg" alt="예시 상품 사진">
         <b class="mock-name">스케일 피규어 · 미개봉</b>
         <div class="mock-price num">12,000엔</div>
         <small>+ 배송비 800엔</small>
-        <div class="mock-info"><span>최근 실거래 (미개봉)</span><b class="num">9,200엔</b></div>
-        <div class="mock-info"><span>배송비 포함 총액</span><b class="num">12,800엔</b></div>
+        <div class="diff">이것만 다름 ▼</div>
+        <div class="mock-info"><span>최근 실제 판매 가격</span><b class="num">9,200엔</b></div>
+        <div class="mock-info"><span>배송비까지 낼 돈</span><b class="num">12,800엔</b></div>
       </div>
     </div>
-    <table class="design a-late">
-      <tr><th>대상</th><td>중고 플랫폼에서 피규어 상품을 보는 사람</td></tr>
-      <tr><th>단위</th><td>사람 1명 · 무작위로 A/B 배정, 계속 같은 화면</td></tr>
-      <tr><th>처치</th><td>B에만 실거래가(상태별) · 총액 표시</td></tr>
-      <tr><th>지표</th><td><b>결제 금액 ÷ 실거래 시세</b> · 가드레일: 구매율</td></tr>
-      <tr><th>기간</th><td>2주 · 중간에 결과 보고 멈추지 않기</td></tr>
-      <tr><th>표본</th><td>그룹당 약 1,000명 <small>(5% 차이 감지 · 우리 데이터의 가격 흔들림으로 계산)</small></td></tr>
-    </table>
+    <div class="ab2-kpis">
+      <p class="ab2-who a-in">방문자를 사람 단위로 <b>무작위 반반</b> · 계속 같은 화면</p>
+      <div class="kpi2 main a-late"><span>비교</span><b>얼마나 비싸게 샀나</b><small>낸 돈 ÷ 실제 판매 가격</small></div>
+      <div class="kpi2 a-late"><span>기간</span><b class="num">2주</b><small>중간에 결과 보고 멈추지 않기</small></div>
+      <div class="kpi2 a-late"><span>표본</span><b class="num">한쪽에 약 1,000명</b><small>5% 차이를 잡을 수 있는 수</small></div>
+    </div>
   </div>
-  <div class="decide a-late"><b>결정 규칙</b><span>B가 확실히 낮다 → <em>전체 도입</em></span><span>애매하다 → 기간 늘려 재실험</span><span>차이 없다 → 중단</span></div>
-  <div class="footer"><span>예시 화면 · 숫자는 호가 +30% 기준으로 만든 예 · 표본 크기: 같은 피규어 낙찰가의 흔들림(로그 표준편차 0.38), 유의수준 5%, 검정력 80%</span><span class="pageno"></span></div>
+  <p class="decide2 a-late"><b>결정</b> B 쪽이 확실히 덜 주고 샀으면 <em>도입</em> · 애매하면 더 길게 다시 · 차이 없으면 접기</p>
+  <div class="footer"><span>예시 화면 · 사진·숫자는 예시 · 표본 크기: 같은 피규어 낙찰가의 흔들림(로그 표준편차 0.38), 유의수준 5%, 검정력 80% · 함께 볼 것: 구매가 너무 줄지 않는지</span><span class="pageno"></span></div>
 </section>
 
 <!-- 9. 비전과 방향성 -->
 <section class="slide bg-mint" data-anim="propose">
   <div class="head">
-    <span class="pill pill-ink">비전과 방향성</span>
-    <h2 class="display vision-title">언제 · 뭘 살지, <em>데이터로 아는 덕질</em></h2>
+    <span class="pill pill-ink">앞으로</span>
+    <h2 class="display vision-title">시세, <em>찾지 않아도 보이게</em></h2>
   </div>
   <div class="prop-row">
     <div class="calc-frame a-in">
-      <iframe src="calculator/index.html#crane" title="살까 말까 계산기" loading="lazy"></iframe>
+      <iframe src="calculator/index.html#scale" title="살까 말까 계산기" loading="lazy"></iframe>
     </div>
-    <div class="props">
-      <div class="prop has-qr a-late"><div><span class="who">대학생</span><b>살까 말까 계산기</b><p>언제·뭘 살지 30초 만에 — <em>지금 폰으로</em> 써 보세요</p></div><div class="mini-qr" id="qr2"></div></div>
-      <div class="prop a-late"><span class="who">중고 플랫폼</span><b>실거래가 · 총액 · 상태 표시</b><p>A/B에서 B가 이기면 <em>전체 적용</em> — 사는 사람은 적정가를, 파는 사람은 가격 근거를 얻는다</p></div>
-      <div class="prop a-late"><span class="who">정책</span><b>실물 뽑기에도 확률 공개</b><p>게임 확률형 아이템은 2024.3.22부터 공개 의무 — 쿠지 같은 실물 뽑기는 빠져 있음</p></div>
+    <div class="roadmap">
+      <div class="step has-qr a-late"><i class="num">1</i><div><span class="when">지금 · 나와 여러분</span><b>살까 말까 계산기</b><p>제가 모은 데이터로 시세를 대신 찾아 줌</p></div><div class="mini-qr" id="qr2"></div></div>
+      <div class="step a-late"><i class="num">2</i><div><span class="when">다음 · 중고 플랫폼</span><b>구매 화면에 실제 판매 가격</b><p>먼저 두 화면 비교 실험으로 확인</p></div></div>
+      <div class="step a-late"><i class="num">3</i><div><span class="when">효과가 있으면 · 모든 상품으로</span><b>모든 상품에 표시</b><p>쿠지는 A상이 몇 장 중 몇 장인지도</p></div></div>
     </div>
   </div>
-  <div class="footer"><span>분석(상관관계) → 병목(시세가 안 보임) → 가설 → A/B 설계 → 비전</span><span class="pageno"></span></div>
+  <div class="footer"><span>분석 → 문제(실제 판매 가격 찾기 귀찮음) → 아이디어 → 두 화면 비교 실험 → 앞으로</span><span class="pageno"></span></div>
 </section>
 
 <!-- 10. 한 줄 정리 -->
-<section class="slide bg-ink outro" data-anim="outro">
+<section class="slide bg-ink outro" data-anim="outro" data-speed="2">
   <div class="olines">
     <p class="oline display">인기 말고 <em>물량</em>을 봐라</p>
     <p class="oline display">크레인 · 쿠지는 뽑지 말고 <em>사라</em></p>
-    <p class="oline display">호가 말고 <em>실거래가</em></p>
+    <p class="oline display">올려 둔 값 말고 <em>팔린 값</em></p>
   </div>
   <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
   <div class="footer"><span>감사합니다 · 질문 받겠습니다</span><span class="pageno"></span></div>
-</section>
-
-<!-- 부록 1. 방법·가설 -->
-<section class="slide bg-white appendix" data-anim="static">
-  <div class="head">
-    <span class="pill pill-ink">부록</span>
-    <h2 class="display">어떻게 분석했나</h2>
-  </div>
-  <div class="app-row">
-    <ol class="pipe">
-      <li><b>수집</b><span>야후 옥션 낙찰·판매 중 매물 (Firecrawl), 넨도로이드 ValueAlmanac, 정가 Figgy·figurememo, 쿠지 구성 팬 블로그</span></li>
-      <li><b>정제</b><span>낙찰 4,844건 → 묶음·정크·다른 버전 제외 → 가격이상치(같은 피규어 가운데값의 0.2배 미만·5배 초과) 161건 제외 → 3,625건 (제외 전후 가운데값 6,468 → 6,400엔), 피규어 1개 = 1줄 (5건 이상)</span></li>
-      <li><b>프리미엄율</b><span>낙찰가 가운데값 ÷ 기준가 − 1 (정가 / 크레인 평균 획득 비용 추정 3,000엔 / 쿠지 상자째 1개당)</span></li>
-      <li><b>검정·회귀</b><span>순위 기반 검정 + 다중회귀(경과·방영 직후·인기·한정·작품)</span></li>
-      <li><b>병목 근거</b><span>과거 실거래 비교(자연 실험): 같은 피규어 매물끼리 미개봉 · 무료배송 · 1엔 시작(−6%, 효과 작음) · 호가 vs 낙찰</span></li>
-      <li><b>A/B 설계</b><span>호가만(A) vs 실거래가·총액 함께(B) · 지표 결제 금액 ÷ 시세 · 2주 · 그룹당 약 1,000명</span></li>
-    </ol>
-    <table class="hy">
-      <thead><tr><th></th><th>가설</th><th>결과</th></tr></thead>
-      <tbody>
-        <tr><td class="m">○</td><td>시간이 지나면 값이 변한다</td><td>가장 강한 요인 (스케일·넨도 ↓, 크레인 ↑)</td></tr>
-        <tr><td class="m">○</td><td>애니 방영 직후 출시 (추가)</td><td>더 떨어진다</td></tr>
-        <tr><td class="m">△</td><td>한정판이 비싸다</td><td>덜 떨어지지만 대부분 최근 출시 덕</td></tr>
-        <tr><td class="m">△</td><td>인기 작품이 비싸다</td><td>체인소맨이 높지만 역시 최근 출시 덕</td></tr>
-        <tr><td class="m">✕</td><td>인기 캐릭터가 비싸다</td><td>관계 없음</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="footer"><span>코드·데이터: github.com/yaho-yahu/figure-premium-analysis</span><span class="pageno"></span></div>
-</section>
-
-<!-- 부록 2. 한계·계산기 QR -->
-<section class="slide bg-white appendix" data-anim="qr">
-  <div class="head">
-    <span class="pill pill-ink">부록</span>
-    <h2 class="display">한계와 계산기</h2>
-  </div>
-  <div class="app-row">
-    <ul class="limits">
-      <li>낙찰 기록은 최근 약 6개월 → 방영 전후 변화를 직접 보지 못함</li>
-      <li>관계를 보여줄 뿐, 인과는 아님 · 회귀 대상 78개로 작음 (설명력 45%, 처음 보는 데이터로 검증하면 28%)</li>
-      <li>크레인 3,000엔은 추정값(경품 원가 ÷ 오락실 원가율 25~35%) · 2,300~4,000엔 어디로 잡아도 중고가 33~62% 쌈 · 쿠지 구성은 비공식</li>
-      <li>야후 옥션 한 곳 · 메루카리 등 다른 시장 확인 못 함</li>
-      <li>2026.4부터 야후가 일부 상품의 정가 초과 출품을 제한 (피규어 해당 여부 미확인)</li>
-    </ul>
-    <div class="qr-box">
-      <div id="qr"></div>
-      <b>살까 말까 계산기</b>
-      <span class="url">yaho-yahu.github.io/figure-premium-analysis/final-deck/calculator/</span>
-    </div>
-  </div>
-  <div class="footer"><span>출처: references/links.md</span><span class="pageno"></span></div>
 </section>
 
 </main>

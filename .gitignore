@@ -16,3 +16,6 @@ data/raw/*
 
 # API 키
 .env
+
+# 업로드용 단일 HTML 빌드 결과 (tools/build_single.py)
+dist/

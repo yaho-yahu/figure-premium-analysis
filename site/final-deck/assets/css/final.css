@@ -3,8 +3,11 @@
 h2.display { font-size: 68px; }
 em { font-style: normal; }
 
-/* 표지 */
-.final-cover { height: 720px; border-radius: var(--r-card); object-position: center 40%; }
+/* 표지: 이미지 없이 제목만 (12/18 사용자) */
+.cover .cover-left { max-width: 1400px; }
+.cover h1.display { font-size: 140px; line-height: 1.08; }
+/* 슬라이드 넘김도 빠르게 (공용 deck.css .35s → .18s, 계획 덱은 그대로) */
+.slide { transition: opacity .18s ease, visibility .18s; }
 
 /* 1. 훅 */
 .hook { padding-top: 96px; display: grid; grid-template-columns: 1000px 1fr; grid-template-rows: auto 1fr; gap: 40px 64px; }
@@ -14,6 +17,10 @@ em { font-style: normal; }
 .video-ph b { font-size: 36px; color: var(--white); }
 .video-ph span { font-size: 24px; }
 .video-ph[hidden] { display: none; }
+/* 소리가 막혀 무음으로 재생될 때만 보이는 안내 (클릭하면 소리 켜고 처음부터) */
+.hook-video video { cursor: pointer; }
+.sound-hint { position: absolute; z-index: 3; right: 20px; bottom: 20px; font: 700 26px var(--f-body); color: var(--ink); background: var(--mint); border: 0; border-radius: 24px; padding: 10px 22px; cursor: pointer; }
+.sound-hint[hidden] { display: none; }
 .hook-side { display: flex; flex-direction: column; justify-content: center; gap: 36px; }
 .spent .k, .vs .k { display: block; font-size: 28px; color: var(--muted-dark); }
 .spent .v { font-size: 120px; line-height: 1; font-weight: 700; color: var(--mint); }
@@ -28,15 +35,17 @@ em { font-style: normal; }
 
 /* 2. 질문과 데이터 */
 .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.kpi { background: var(--white); border-radius: 0 32px 32px 32px; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
-.kpi b { font-size: 96px; line-height: 1; font-weight: 700; }
+.kpi { background: var(--white); border-radius: 0 32px 32px 32px; padding: 18px 28px; display: flex; flex-direction: column; gap: 4px; }
+.kpi b { font-size: 80px; line-height: 1; font-weight: 700; }
 .kpi span { font-size: 26px; color: var(--text-2); line-height: 1.35; }
 .kpi small { font-size: 21px; color: var(--muted); }
-.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; }
-.type { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; gap: 6px 24px; align-items: start; background: rgba(255,255,255,.6); border-radius: 24px; padding: 20px; }
-.type img { grid-row: 1 / 3; width: 240px; height: 240px; object-fit: cover; border-radius: 18px; }
-.type b { font-family: var(--f-display); font-size: 34px; margin-top: 12px; }
-.type span { font-size: 24px; color: var(--text-2); line-height: 1.4; }
+.types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: auto; }
+.type { display: flex; flex-direction: column; gap: 2px; background: var(--white); border-radius: 24px; padding: 14px 18px 16px; }
+.type img { width: 100%; height: 200px; object-fit: contain; border-radius: 14px; background: var(--white); margin-bottom: 8px; }
+.type img.kuji-img { object-fit: cover; object-position: center 8%; }
+.type b { font-family: var(--f-display); font-size: 32px; line-height: 1.15; }
+.type span { font-size: 23px; color: var(--text-2); line-height: 1.35; }
+.type small { font-size: 21px; color: var(--muted); }
 
 /* 3. 가격 사다리 */
 .ladder { display: flex; flex-direction: column; gap: 28px; margin-top: 16px; }
@@ -121,7 +130,7 @@ em { font-style: normal; }
 .mock.b { border: 3px solid var(--ink); }
 .mock-tag { align-self: flex-start; font-size: 20px; font-weight: 600; background: #c4c9cf; color: var(--ink); padding: 4px 14px; border-radius: 16px; }
 .mock.b .mock-tag { background: var(--ink); color: var(--mint); }
-.mock-img { height: 96px; border-radius: 16px; background: #eef0f2; display: grid; place-items: center; color: var(--muted); font-size: 20px; margin: 6px 0; }
+.mock-img { display: block; width: 100%; height: 120px; object-fit: contain; border-radius: 16px; background: var(--white); margin: 6px 0; }
 .mock-name { font-size: 22px; }
 .mock-price { font-size: 40px; font-weight: 700; line-height: 1.1; }
 .mock small { font-size: 21px; color: var(--muted); }
@@ -141,6 +150,65 @@ table.design small { font-size: 21px; color: var(--muted); }
 .prop.has-qr { display: grid; grid-template-columns: 1fr 150px; gap: 20px; align-items: center; }
 .mini-qr { background: var(--white); padding: 8px; border-radius: 12px; border: 1px solid var(--hair); }
 .mini-qr img, .mini-qr canvas { display: block; width: 134px; height: 134px; }
+
+/* 7장 병목: 가격표 대비 하나가 주인공 */
+.bn-row { display: grid; grid-template-columns: 1fr 300px 1fr; align-items: center; gap: 24px; margin-top: 8px; }
+.price-tag { border-radius: var(--r-card); padding: 26px 40px; display: flex; flex-direction: column; gap: 4px; }
+.price-tag .pt-k { font-size: 28px; font-weight: 600; }
+.price-tag b { font-family: var(--f-display); font-size: 96px; line-height: 1.05; }
+.price-tag small { font-size: 24px; }
+.price-tag.ask { background: var(--ink); color: var(--white); }
+.price-tag.ask small { color: var(--muted-dark); }
+.price-tag.sold { background: var(--mint-bg); border: 3px solid var(--mint-ink); }
+.price-tag.sold small { color: var(--text-2); }
+.bn-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bn-mid b { font-family: var(--f-display); font-size: 88px; line-height: 1; color: #e5484d; }
+.bn-mid span { font-size: 28px; font-weight: 700; }
+.bn-note { font-size: 22px; color: var(--muted); margin-top: -4px; }
+.bn-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bn-chip { font-size: 25px; color: var(--text-2); background: #f6f7f8; border-radius: 20px; padding: 14px 22px; line-height: 1.4; }
+.bn-chip b { font-family: var(--f-display); color: var(--ink); margin-right: 12px; }
+.bn-chip em { font-style: normal; font-weight: 700; color: var(--ink); background: linear-gradient(transparent 55%, var(--mint) 55%); }
+
+/* 8장 A/B 설계: 화면 차이 + 지표 3개 */
+.ab2-row { display: grid; grid-template-columns: 980px 1fr; gap: 40px; flex: 1; min-height: 0; align-items: start; }
+.ab2-mocks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.ab2-who { font-size: 24px; color: var(--text-2); }
+.ab2-mocks .mock-name { font-size: 24px; }
+.ab2-mocks .mock-info span { font-size: 23px; }
+.ab2-mocks .mock-info b { font-size: 32px; }
+.diff { align-self: flex-start; margin-top: 6px; font-size: 22px; font-weight: 700; background: var(--mint); color: var(--ink); padding: 3px 14px; border-radius: 14px; }
+.ab2-kpis { display: flex; flex-direction: column; gap: 18px; }
+.kpi2 { background: var(--white); border-radius: 0 28px 28px 28px; padding: 18px 26px; display: flex; flex-direction: column; gap: 2px; }
+.kpi2 span { font-size: 22px; font-weight: 600; color: var(--mint-ink); }
+.kpi2 b { font-family: var(--f-display); font-size: 44px; line-height: 1.15; }
+.kpi2 small { font-size: 22px; color: var(--muted); }
+.kpi2.main { background: var(--ink); color: var(--white); }
+.kpi2.main span { color: var(--mint); }
+.kpi2.main b { color: var(--mint); }
+.kpi2.main small { color: var(--muted-dark); }
+.decide2 { margin-top: auto; font-size: 25px; color: var(--text-2); }
+.decide2 b { font-family: var(--f-display); color: var(--ink); margin-right: 12px; }
+.decide2 em { font-style: normal; font-weight: 700; color: var(--ink); background: linear-gradient(transparent 55%, var(--mint) 55%); }
+
+/* 비전: 핵심 지표 1개 + 3단계 */
+.roadmap { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.north { background: var(--ink); color: var(--white); border-radius: var(--r-card); padding: 18px 28px; display: flex; flex-direction: column; gap: 2px; }
+.north-k { align-self: flex-start; font-size: 21px; font-weight: 600; background: var(--mint); color: var(--ink); padding: 3px 14px; border-radius: 14px; }
+.north b { font-family: var(--f-display); font-size: 40px; color: var(--mint); line-height: 1.2; }
+.north small { font-size: 21px; color: var(--muted-dark); }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; background: var(--white); border-radius: 0 28px 28px 28px; padding: 14px 22px; }
+.step.has-qr { grid-template-columns: 52px 1fr 120px; }
+.step > i.num { font-style: normal; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--mint); display: grid; place-items: center; font-size: 28px; font-weight: 700; }
+.step .when { font-size: 21px; font-weight: 600; color: var(--mint-ink); }
+.step b { display: block; font-family: var(--f-display); font-size: 32px; line-height: 1.2; }
+.step p { font-size: 22px; color: var(--text-2); line-height: 1.4; }
+.step em { font-style: normal; font-weight: 700; background: linear-gradient(transparent 55%, var(--mint) 55%); }
+.step .mini-qr img, .step .mini-qr canvas { width: 104px; height: 104px; }
+
+/* 정직한 꼬리표 (5장 상관관계, 8장 설계안) */
+.pill-row { display: flex; align-items: center; gap: 16px; }
+.caveat { font-size: 22px; color: var(--text-2); border: 2px dashed #9aa3ad; border-radius: 20px; padding: 5px 16px; background: rgba(255,255,255,.7); }
 
 /* 7. 한 줄 정리 */
 .outro { justify-content: center; }

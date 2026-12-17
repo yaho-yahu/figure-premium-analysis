@@ -10,8 +10,8 @@
   const D = window.DECK_DATA;
   const NS = 'http://www.w3.org/2000/svg';
   let current = -1, running = [], finals = [];
-  // 애니메이션 속도 (12/11 사용자): 기본 2배, 그리고 슬라이드마다 모든 움직임이 2초 안에 끝나게 자동으로 더 빠르게
-  const SPEED = 2, MAX_MS = 2000;
+  // 애니메이션 속도 (12/18 사용자: 한 번 더 2배): 기본 4배, 슬라이드마다 모든 움직임이 1초 안에 끝나게 자동으로 더 빠르게
+  const SPEED = 4, MAX_MS = 1000;
   anime.speed = SPEED;
 
   slides.forEach((s, i) => s.querySelectorAll('.pageno').forEach(p => (p.textContent = `${i + 1} / ${slides.length}`)));
@@ -40,17 +40,21 @@
     v.pause();
     if (SHOT) { v.currentTime = Math.max(0, (v.duration || 10) - 0.1); return; }
     v.currentTime = 0;
-    if (v.id !== 'opening') v.playbackRate = SPEED;   // 오프닝(이야기·효과음)은 원래 속도
+    if (v.id !== 'opening') v.playbackRate = +v.dataset.rate || SPEED;   // 오프닝(이야기·효과음)은 원래 속도 · 쿠지 영상은 data-rate(1.25배, 5.9초 → 약 4.7초, 글자 읽을 수 있게)
     // 소리 있는 영상: 브라우저가 소리 자동재생을 막으면 일단 음소거로 재생 (첫 키/클릭 때 소리 켜고 처음부터)
-    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); if (v.id === 'opening') document.getElementById('sound-hint').hidden = false; });
   });
   // 덱을 열고 처음 누르는 키(F 전체화면 등)로 오프닝 영상 소리를 켜고 처음부터 다시 재생
   const unlockSound = () => {
     const v = document.getElementById('opening');
-    if (v.closest('.slide').classList.contains('active') && v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); }
+    if (v.closest('.slide').classList.contains('active') && v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); document.getElementById('sound-hint').hidden = true; }
   };
+  // 안전장치: 오프닝 영상(또는 안내 버튼)을 클릭하면 소리 켜고 처음부터 (수업 사이트처럼 자동재생 소리가 막힌 곳 대비)
+  const soundOn = () => { const v = document.getElementById('opening'); v.muted = false; v.currentTime = 0; v.play().catch(() => {}); document.getElementById('sound-hint').hidden = true; };
+  document.getElementById('opening').addEventListener('click', soundOn);
+  document.getElementById('sound-hint').addEventListener('click', e => { e.stopPropagation(); soundOn(); });
   addEventListener('keydown', unlockSound, { once: true, capture: true });
-  addEventListener('pointerdown', unlockSound, { once: true, capture: true });
+  // (마우스는 영상·안내 버튼 클릭으로 처리 — 누르는 순간 버튼이 사라져 클릭이 '다음 장'으로 새지 않게)
 
   // 오프닝 영상이 아직 없으면 자리 표시를 그대로 둠
   const opening = document.getElementById('opening');
@@ -86,11 +90,11 @@
   })();
 
   // 9장(한 줄 정리): 티커
-  const tick = [['스케일', D.types.scale], ['넨도로이드', D.types.nendoroid], ['크레인 경품', D.types.crane], ['쿠지 상위상', D.types.kuji], ['호가 vs 실거래', 0.30], ['미개봉', 0.21], ['무료배송 총액', 0.01], ['발매 후 1년', -0.20], ['방영 직후 출시', -0.23]];
+  const tick = [['스케일', D.types.scale], ['넨도로이드', D.types.nendoroid], ['크레인 경품', D.types.crane], ['쿠지 상위상', D.types.kuji], ['올려 둔 값 vs 팔린 값', 0.30], ['미개봉', 0.21], ['무료배송 총액', 0.01], ['발매 후 1년', -0.20], ['방영 직후 출시', -0.23]];
   const tickHtml = tick.map(([k, v]) => `<span>${k}<b class="${v < 0 ? 'neg' : ''}">${pct(v)}</b></span>`).join('');
   document.getElementById('ticker').innerHTML = tickHtml + tickHtml;
 
-  let qrDone = false, qr2Done = false;
+  let qr2Done = false;
   const QR_URL = 'https://yaho-yahu.github.io/figure-premium-analysis/final-deck/calculator/';
   const builders = {
     hook(s, tl) {
@@ -115,22 +119,22 @@
       late(s, tl, 2600);
       tl.add({ targets: '#stamp', scale: [3, 1], opacity: [0, 1], rotate: ['-40deg', '-12deg'], duration: 500, easing: 'easeOutBack' }, 3400);
     },
-    kuji(s, tl) { late(s, tl, 1200); },   // 2초 안에 끝나게 (영상은 계속 재생)
-    ab(s, tl) {
-      // A/B 막대: 왼쪽부터 자라고, 숫자는 막대가 다 자란 뒤 나타남
-      tl.add({ targets: s.querySelectorAll('.ab-fill'), scaleX: [0, 1], delay: anime.stagger(350), duration: 800, easing: 'easeOutCubic' }, 500)
-        .add({ targets: s.querySelectorAll('.ab-v'), opacity: [0, 1], delay: anime.stagger(350), duration: 300, easing: 'linear' }, 1100);
-      late(s, tl, 2600);
+    kuji(s, tl) { late(s, tl, 1200); },   // 옆 글자는 바로 나오고, 영상은 계속 재생
+    bottleneck(s, tl) {
+      // +30% 배지가 튀어나오며 강조
+      tl.add({ targets: '#bn-pct', scale: [0.4, 1], duration: 500, easing: 'easeOutBack' }, 300);
+      late(s, tl, 700);
     },
     design(s, tl) {
-      // A 화면 → B 화면 순서로 나오고, B에만 있는 실거래가·총액 줄을 강조
-      tl.add({ targets: s.querySelectorAll('.mock-info'), backgroundColor: ['#00f0a0', '#ecffe0'], delay: anime.stagger(200), duration: 700, easing: 'easeOutQuad' }, 700);
-      late(s, tl, 900);
+      // B에만 있는 줄(실거래가·총액)을 민트로 번쩍 + "이것만 다름" 표시
+      tl.add({ targets: s.querySelectorAll('.mock-info'), backgroundColor: ['#00f0a0', '#ecffe0'], delay: anime.stagger(150), duration: 600, easing: 'easeOutQuad' }, 400)
+        .add({ targets: s.querySelector('.diff'), scale: [0.5, 1], opacity: [0, 1], duration: 400, easing: 'easeOutBack' }, 400);
+      late(s, tl, 800);
     },
     propose(s, tl) {
       // 대학생 카드의 작은 QR (청중이 바로 폰으로 계산기 열기)
       if (!qr2Done && window.QRCode) {
-        new QRCode(document.getElementById('qr2'), { text: QR_URL, width: 134, height: 134, colorDark: '#111111', colorLight: '#ffffff' });
+        new QRCode(document.getElementById('qr2'), { text: QR_URL, width: 104, height: 104, colorDark: '#111111', colorLight: '#ffffff' });
         qr2Done = true;
       }
       late(s, tl, 600);
@@ -141,12 +145,6 @@
       const track = document.getElementById('ticker');
       return [anime({ targets: track, translateX: [0, -track.scrollWidth / 2], duration: 26000, easing: 'linear', loop: true, autoplay: !SHOT })];
     },
-    qr() {
-      if (!qrDone && window.QRCode) {
-        new QRCode(document.getElementById('qr'), { text: QR_URL, width: 320, height: 320, colorDark: '#111111', colorLight: '#ffffff' });
-        qrDone = true;
-      }
-    },
   };
 
   const go = i => {
@@ -156,13 +154,14 @@
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
     current = i;
     progress.style.width = `${((i + 1) / slides.length) * 100}%`;
-    history.replaceState(null, '', `${location.search}#${i + 1}`);
+    try { history.replaceState(null, '', `${location.search}#${i + 1}`); } catch (e) {}   // 샌드박스(업로드 사이트)에선 막힐 수 있음
     const s = slides[i];
     document.querySelectorAll('video').forEach(v => v.pause());
     const tl = anime.timeline({ autoplay: !SHOT });
     enterCommon(s, tl);
     const loops = (builders[s.dataset.anim] || (() => {}))(s, tl) || [];
-    anime.speed = Math.max(SPEED, tl.duration / MAX_MS);   // 이 슬라이드 타임라인이 2초를 넘으면 그만큼 더 빠르게
+    // 이 슬라이드 타임라인이 1초를 넘으면 그만큼 더 빠르게 · data-speed가 있으면 그 속도(10장 마무리는 천천히)
+    anime.speed = +s.dataset.speed || Math.max(SPEED, tl.duration / MAX_MS);
     playVideos(s);
     if (SHOT) { tl.seek(tl.duration); finals.forEach(f => f()); }
     running.push(tl, ...loops);
@@ -173,10 +172,13 @@
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(current - 1); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
-    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key.toLowerCase() === 'f') {
+      // 전체화면이 허용되지 않는 곳(샌드박스 iframe)에서도 오류 없이 넘어가게
+      try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {}
+    }
   });
   // 계산기(iframe) 안을 누를 때는 넘어가지 않음 (iframe 클릭은 여기로 오지 않음, 테두리 영역도 제외)
-  addEventListener('click', e => { if (!e.target.closest('a, video, .calc-frame')) go(current + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  addEventListener('click', e => { if (!e.target.closest('a, video, button, .calc-frame')) go(current + (e.clientX > innerWidth / 3 ? 1 : -1)); });
   addEventListener('hashchange', () => go((parseInt(location.hash.slice(1), 10) || 1) - 1));
   window.__deck = { go, count: slides.length };
   go((parseInt(location.hash.slice(1), 10) || 1) - 1);
