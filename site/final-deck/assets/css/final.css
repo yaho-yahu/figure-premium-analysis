@@ -233,3 +233,10 @@ table.design small { font-size: 21px; color: var(--muted); }
 #qr img, #qr canvas { display: block; width: 320px; height: 320px; }
 .qr-box b { font-family: var(--f-display); font-size: 40px; }
 .qr-box .url { font-size: 22px; color: var(--text-2); word-break: break-all; text-align: center; }
+
+/* 11장 참고문헌 */
+.refs { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 40px; flex: 1; min-height: 0; margin-top: 8px; }
+.ref-col h3 { font-family: var(--f-display); font-size: 26px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.ref-col h3 + ul { margin-bottom: 22px; }
+.ref-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.ref-col li { font-size: 21px; line-height: 1.4; color: var(--text-2); }
